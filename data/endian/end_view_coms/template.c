@@ -4,7 +4,7 @@
 
 // char* end_view_com_%n_%d_gen(const struct end_player* player);
 #mir_tag_start end_view_com
-#mir_tag_data <<SET_ID>>
+#mir_tag_data << SET_ID>>
 {
   char* buf = strdup("hello, world!");
   return buf;

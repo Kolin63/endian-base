@@ -20,6 +20,8 @@
             "};",
 
             "void end_com_group_%n_%d_new(struct end_com_group_%n_%d* coms);",
+            "char* end_com_group_%n_%d_to_json(const struct end_com_group_%n_%d* coms);",
+            "int end_com_group_%n_%d_from_json(struct end_com_group_%n_%d* coms, const jsmntok_t* jsmn, const char* json);",
             "void end_com_group_%n_%d_cleanup(struct end_com_group_%n_%d* coms);",
             "void* end_com_group_%n_%d_get_com(struct end_com_group_%n_%d* coms, enum end_com_id com_id);"
           ]
@@ -36,13 +38,25 @@
         "",
         "#include <string.h>",
         "",
+        "#define JSMN_HEADER",
+        "#include <concord/jsmn.h>",
+        "#include <jsmn_iterator.h>",
         "#include <log.h>",
+        "",
+        "#include \"base/str_cat_arr.h\"",
+        "#include \"endapi/json_macros.h\"",
+        "",
+        "#define QUOTE \"\\\"\"",
+        "#define OPEN_QUOTE \"\\\"\"",
+        "#define CLOSED_QUOTE \"\\\"\"",
         "",
         "// forward declarations",
         {
           "tag": "end_com_group",
           "format": [
             "%{void end_com_%l_new(struct end_com_%l* x);  // %B%}",
+            "%{char* end_com_%l_to_json(const struct end_com_%l* x);  // %B%}",
+            "%{int end_com_%l_from_json(struct end_com_%l* x, const jsmntok_t* jsmn, const char* json);  // %B%}",
             "%{void end_com_%l_cleanup(struct end_com_%l* x);  // %B%}"
           ]
         },
@@ -53,6 +67,60 @@
             "end_com_group_%n_%d_new(struct end_com_group_%n_%d* coms) {",
             "  memset(coms, 0, sizeof(struct end_com_group_%n_%d));",
             "%{  end_com_%l_new(&coms->%l);  // %B%}",
+            "}"
+          ]
+        },
+        {
+          "tag": "end_com_group",
+          "format": [
+            "char*",
+            "end_com_group_%n_%d_to_json(const struct end_com_group_%n_%d* coms) {",
+            "%{  char* %l = end_com_%l_to_json(&coms->%l);  // %B%}",
+            "  ",
+            "  const char* arr[] = {",
+            "    \"{\",",
+            "%{",
+            "    // %B",
+            "    OPEN_QUOTE \"%l\" CLOSED_QUOTE \": \",",
+            "    %l,",
+            "    \",\",",
+            "%}",
+            "    \"}\"",
+            "  };",
+            "  ",
+            "  char* cat = str_cat_arr(arr, sizeof(arr));",
+            "  ",
+            "%{  free(%l);  // %B%}",
+            "  ",
+            "  return cat;",
+            "}"
+          ]
+        },
+        {
+          "tag": "end_com_group",
+          "format": [
+            "int",
+            "end_com_group_%n_%d_from_json(struct end_com_group_%n_%d* coms, const jsmntok_t* jsmn, const char* json) {",
+            "  int error = 0;",
+            "  ",
+            "  struct jsmn_iterator iter;",
+            "  jsmn_iterator_init(&iter, jsmn, json);",
+            "  ",
+            "  END_JSON_CHECK_OBJECT_RET(iter, error++; return error);",
+            "  ",
+            "  while (jsmn_iterator_next(&iter)) {",
+            "%{",
+            "    if (strcmp(iter.key, \"%l\") == 0) {",
+            "      END_JSON_CHECK_OBJECT(iter);",
+            "      error += end_com_%l_from_json(&coms->%l, iter.val, json);",
+            "    } else",
+            "%}",
+            "    {",
+            "      error++;",
+            "      log_error(\"Unknown object %%s\", iter.key);",
+            "    }",
+            "  }",
+            "  return error;",
             "}"
           ]
         },

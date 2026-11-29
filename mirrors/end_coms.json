@@ -36,12 +36,46 @@
       "format": [
         "#include \"end_coms.ref.h\"",
         "",
+        "#include <stdlib.h>",
+        "#include <string.h>",
+        "#include <stddef.h>",
+        "",
+        "#define JSMN_HEADER",
+        "#include <concord/jsmn.h>",
+        "#include <jsmn_iterator.h>",
+        "#include <strint.h>",
+        "",
+        "#include \"base/str_cat_arr.h\"",
+        "#include \"endapi/json_macros.h\"",
+        "",
+        "__PREPROC_SRC__",
+        "",
+        "#define QUOTE \"\\\"\"",
+        "#define OPEN_QUOTE \"\\\"\"",
+        "#define CLOSED_QUOTE \"\\\"\"",
+        "",
         {
           "tag": "end_com_new",
           "format": [
             "// %B",
             "void",
             "end_com_%n_%d_new(struct end_com_%n_%d* x) {%t}"
+          ]
+        },
+        {
+          "tag": "end_com_to_json",
+          "format": [
+            "// %B",
+            "char*",
+            "end_com_%n_%d_to_json(const struct end_com_%n_%d* x) {%t}"
+          ]
+        },
+        {
+          "tag": "end_com_from_json",
+          "format": [
+            "// %B",
+            "int",
+            "end_com_%n_%d_from_json(struct end_com_%n_%d* x, const jsmntok_t* jsmn, const char* json) {%t}"
           ]
         },
         {

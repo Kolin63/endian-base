@@ -5,7 +5,7 @@
 
 #include "end_coms.h"
 
-inline void
+static inline void
 end_name_set(struct end_com_endian_name* name, const char* val) {
   strlcpy(name->name, val, END_NAME_BUF_LEN);
 }

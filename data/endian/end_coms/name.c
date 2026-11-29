@@ -1,5 +1,6 @@
 #mir_tag_start PREPROC
 #include <stdlib.h>
+#include <string.h>
 
 #define END_NAME_BUF_LEN 64
 #mir_tag_end
@@ -15,6 +16,8 @@
 #mir_tag_start end_com_new
 #mir_tag_data name
 {
+#include "base/end_name.h"
+  end_name_set(x, "noname");
 }
 #mir_tag_end
 

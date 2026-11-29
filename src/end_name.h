@@ -7,7 +7,7 @@
 
 inline void
 end_name_set(struct end_com_endian_name* name, const char* val) {
-  strncpy(name->name, val, END_NAME_BUF_LEN - 1);
+  strlcpy(name->name, val, END_NAME_BUF_LEN);
 }
 
 #endif

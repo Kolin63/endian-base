@@ -84,7 +84,7 @@
         "}",
         "",
         "char*",
-        "end_poi_coms_to_json(enum end_poi_type_id type, void* coms) {",
+        "end_poi_coms_to_json(enum end_poi_type_id type, const void* coms) {",
         "  switch (type) {",
         {
           "tag": "end_poi_type",

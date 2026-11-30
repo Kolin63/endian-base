@@ -1,3 +1,6 @@
+#include <stdlib.h>
+
+#include <registry.h>
 #include <log.h>
 
 #include "end_player.h"
@@ -22,6 +25,16 @@ end_load_data() {
 void
 end_save_data() {
   log_info("Saving data from endian!");
+
+  const struct registry* reg = end_poi_reg_get();
+  for (int i = 0; i < reg->length; i++) {
+    const struct end_poi** poi_ptr = registry_itov(reg, i);
+    const struct end_poi* poi = *poi_ptr;
+    char* json = end_poi_coms_to_json(poi->type, poi->coms);
+    log_debug("%s", json);
+    free(json);
+  }
+
   log_info("Done saving data from endian!");
 }
 

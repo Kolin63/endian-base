@@ -21,6 +21,8 @@ const struct registry* end_poi_reg_get();
 struct end_poi* end_poi_add(enum end_poi_type_id type, void* coms);
 
 void* end_poi_coms_init(enum end_poi_type_id type);  // allocates block and calls new func, then returns block
+char* end_poi_coms_to_json(enum end_poi_type_id type, void* coms);
+int end_poi_coms_from_json(enum end_poi_type_id type, void* coms, const jsmntok_t* jsmn, const char* json);
 void end_poi_coms_cleanup(enum end_poi_type_id type, void* coms);
 void* end_poi_coms_get_com(enum end_poi_type_id type, void* coms, enum end_com_id com_id);
 void* end_poi_get_com(struct end_poi* poi, enum end_com_id com_id);

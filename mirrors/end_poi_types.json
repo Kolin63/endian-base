@@ -45,6 +45,8 @@
         "#include \"base/end_coms.h\"",
         "#include \"base/end_poi.h\"",
         "",
+        "__PREPROC_SRC__",
+        "",
         "enum end_poi_type_id",
         "end_poi_type_id_get(const char* id_str) {",
         {
@@ -79,6 +81,36 @@
         "  }",
         "  ",
         "  return coms;",
+        "}",
+        "",
+        "char*",
+        "end_poi_coms_to_json(enum end_poi_type_id type, void* coms) {",
+        "  switch (type) {",
+        {
+          "tag": "end_poi_type",
+          "format": [
+            "  case END_POI_%N_%D: return end_com_group_%n_%d_to_json(coms);",
+          ]
+        },
+        "  default:",
+        "    log_error(\"Unknown poi type %%i\", type);",
+        "    return NULL;",
+        "  }",
+        "}",
+        "",
+        "int",
+        "end_poi_coms_from_json(enum end_poi_type_id type, void* coms, const jsmntok_t* jsmn, const char* json) {",
+        "  switch (type) {",
+        {
+          "tag": "end_poi_type",
+          "format": [
+            "  case END_POI_%N_%D: return end_com_group_%n_%d_from_json(coms, jsmn, json);",
+          ]
+        },
+        "  default:",
+        "    log_error(\"Unknown poi type %%i\", type);",
+        "    return 1;",
+        "  }",
         "}",
         "",
         "void",

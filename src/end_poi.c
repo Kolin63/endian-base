@@ -5,6 +5,7 @@
 #include <log.h>
 #include <registry.h>
 
+#include "end_pos.h"
 #include "ref/end_poi_types.ref.h"
 
 // forward decl
@@ -84,7 +85,14 @@ end_poi_add(enum end_poi_type_id type, void* coms) {
   poi_heap->coms = coms;
 
   // passes all checks:
-  registry_add(&reg, &poi_heap);
+  if (registry_add(&reg, &poi_heap) == NULL) {
+    char posbuf[END_POS_HR_BUF_LEN];
+    end_pos_hr(posbuf, pos);
+    log_error("Could not registry POI %s", posbuf);
+    return NULL;
+  }
+
+  return poi_heap;
 }
 
 void*

@@ -41,8 +41,6 @@
 {
   int error = 0;
 
-  x = &(struct foo){};
-
   struct jsmn_iterator iter;
   jsmn_iterator_init(&iter, jsmn, json);
 

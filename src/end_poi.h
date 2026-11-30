@@ -19,6 +19,10 @@ void end_poi_reg_cleanup();
 const struct registry* end_poi_reg_get();
 
 struct end_poi* end_poi_add(enum end_poi_type_id type, void* coms);
+void end_poi_save(const struct end_poi* poi);
+void end_poi_save_all();
+struct end_poi* end_poi_load(const char* file_path);
+void end_poi_load_all();
 char* end_poi_to_json(const struct end_poi* poi);
 int end_poi_from_json(struct end_poi* poi, const jsmntok_t* jsmn, const char* json);
 

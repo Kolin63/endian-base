@@ -4,17 +4,26 @@
 
 #include <string.h>
 
-void
-end_pos_hr(char buf[END_POS_HR_BUF_LEN], const struct end_pos* pos) {
-  char x[STRINT_32];
-  char y[STRINT_32];
-
-  i32_to_str(x, pos->x);
-  i32_to_str(y, pos->y);
+char*
+end_pos_hr(char buf[END_POS_HR_BUF_LEN], const struct end_com_endian_pos* pos) {
+  char numbuf[STRINT_32];
 
   strcpy(buf, "(");
-  strcat(buf, x);
+  strcat(buf, i32_to_str(numbuf, pos->x));
   strcat(buf, ", ");
-  strcat(buf, y);
+  strcat(buf, i32_to_str(numbuf, pos->y));
   strcat(buf, ")");
+
+  return buf;
+}
+
+char*
+end_pos_hr_with_underscores(char buf[END_POS_HR_BUF_LEN], const struct end_com_endian_pos* pos) {
+  char numbuf[STRINT_32];
+
+  strcpy(buf, i32_to_str(numbuf, pos->x));
+  strcat(buf, "_");
+  strcat(buf, i32_to_str(numbuf, pos->y));
+
+  return buf;
 }

@@ -99,6 +99,8 @@
             "end_com_group_%n_%d_from_json(struct end_com_group_%n_%d* coms, const jsmntok_t* jsmn, const char* json) {",
             "  int error = 0;",
             "  ",
+            "  memset(coms, 0, sizeof(struct end_com_group_%n_%d));",
+            "  ",
             "  struct jsmn_iterator iter;",
             "  jsmn_iterator_init(&iter, jsmn, json);",
             "  ",

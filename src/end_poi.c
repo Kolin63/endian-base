@@ -7,11 +7,16 @@
 #include <jsmn_iterator.h>
 #include <log.h>
 #include <registry.h>
+#include <strint.h>
+#include <stdio.h>
 
 #include "end_pos.h"
 #include "ref/end_poi_types.ref.h"
 #include "str_cat_arr.h"
 #include "endapi/json_macros.h"
+#include "endapi/save.h"
+#include "endapi/fileio.h"
+#include "ref/instance_dir.h"
 
 // forward decl
 void end_poi_cleanup_coms(enum end_poi_type_id type, void* coms);
@@ -68,7 +73,7 @@ end_poi_reg_get() {
 struct end_poi*
 end_poi_add(enum end_poi_type_id type, void* coms) {
   if (coms == NULL) {
-    log_error("Could not add POI; coms are NULL");
+    log_error("Could not add POI; coms are NULL. type %i", type);
     return NULL;
   }
   if (!end_poi_type_verify(type)) {
@@ -100,10 +105,72 @@ end_poi_add(enum end_poi_type_id type, void* coms) {
   return poi_heap;
 }
 
+void
+end_poi_save(const struct end_poi* poi) {
+  const struct end_com_endian_pos* pos;
+  pos = end_poi_get_com((void*)poi, END_COM_ENDIAN_POS);
+  if (pos == NULL) {
+    log_error("POI has no endian pos (type %i)", poi->type);
+    return;
+  }
+
+  char* json = end_poi_to_json(poi);
+
+  char filename[END_POS_HR_BUF_LEN];
+  end_pos_hr_with_underscores(filename, pos);
+  int err = save_write("endian", "pois", filename, "json", json);
+
+  if (err != 0) {
+    log_error("Could not write POI. type %i. json:\n", poi->type, json);
+  }
+
+  free(json);
+}
+
+void
+end_poi_save_all() {
+  log_info("Saving POI's...");
+  for (size_t i = 0; i < reg.length; i++) {
+    end_poi_ptr* ptr = registry_itov(&reg, i);
+    const struct end_poi* poi = *ptr;
+    end_poi_save(poi);
+  }
+}
+
+struct end_poi*
+end_poi_load(const char* file_path) {
+  FILE* file = fopen(file_path, "r");
+  if (file == NULL) {
+    log_error("Could not open POI save at %s", file_path);
+    return NULL;
+  }
+  char* json = fileio_read_all(file);
+  fclose(file);
+  jsmntok_t* jsmn = fileio_read_json(json);
+
+  struct end_poi poi;
+  int err = end_poi_from_json(&poi, jsmn, json);
+  if (err != 0) {
+    log_error("Could not load POI.\nfile: %s\njson: %s", file_path, json);
+    free(json);
+    return NULL;
+  }
+
+  free(json);
+
+  return end_poi_add(poi.type, poi.coms);
+}
+
+void
+end_poi_load_all() {
+  log_info("Loading POI's...");
+  dir_load(INSTANCE_DIR "/save/endian/pois", end_poi_load(file_path));
+}
+
 char*
 end_poi_to_json(const struct end_poi* poi) {
   const char* type = end_poi_type_to_str(poi->type);
-  char* coms = end_poi_coms_to_json(poi->type, &poi->coms);
+  char* coms = end_poi_coms_to_json(poi->type, poi->coms);
 
   if (coms == NULL) {
     log_error("POI has null coms");
@@ -123,7 +190,7 @@ end_poi_to_json(const struct end_poi* poi) {
     "  " OPEN_QUOTE "coms" CLOSED_QUOTE ": ",
     coms,
     "\n"
-    "}",
+    "}\n",
   };
 
   char* cat = str_cat_arr(arr, sizeof(arr));
@@ -137,7 +204,7 @@ int
 end_poi_from_json(struct end_poi* poi, const jsmntok_t* jsmn, const char* json) {
   int error = 0;
 
-  poi = &(struct end_poi){};
+  poi->type = END_POI_UNKNOWN_;
 
   const jsmntok_t* coms_jsmn = NULL;
 
@@ -166,7 +233,8 @@ end_poi_from_json(struct end_poi* poi, const jsmntok_t* jsmn, const char* json) 
     return 1;
   }
 
-  error += end_poi_coms_from_json(poi->type, &poi->coms, coms_jsmn, json);
+  poi->coms = end_poi_coms_init(poi->type);
+  error += end_poi_coms_from_json(poi->type, poi->coms, coms_jsmn, json);
 
   return error;
 }

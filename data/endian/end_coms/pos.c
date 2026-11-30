@@ -37,7 +37,6 @@
 {
   int error = 0;
 
-  x = &(struct end_com_endian_pos){};
   bool x_set, y_set;
 
   struct jsmn_iterator iter;
@@ -59,7 +58,7 @@
       }
       x_set = true;
     } else if (strcmp(iter.key, "y") == 0) {
-      END_JSON_CHECK_ARRAY(iter);
+      END_JSON_CHECK_NUMBER(iter);
       char buf[STRINT_32];
       jsmn_iterator_get_string(buf, sizeof(buf), json, iter.val);
       int this_error;

@@ -19,7 +19,7 @@
 #include "ref/instance_dir.h"
 
 // forward decl
-void end_poi_cleanup_coms(enum end_poi_type_id type, void* coms);
+void end_poi_cleanup_coms(enum end_poi_type_id type, end_com_group_generic* coms);
 
 static struct registry reg;
 typedef struct end_poi* end_poi_ptr;
@@ -71,7 +71,7 @@ end_poi_reg_get() {
 }
 
 struct end_poi*
-end_poi_add(enum end_poi_type_id type, void* coms) {
+end_poi_add(enum end_poi_type_id type, end_com_group_generic* coms) {
   if (coms == NULL) {
     log_error("Could not add POI; coms are NULL. type %i", type);
     return NULL;
@@ -239,8 +239,8 @@ end_poi_from_json(struct end_poi* poi, const jsmntok_t* jsmn, const char* json) 
   return error;
 }
 
-void*
-end_poi_coms_get_com(enum end_poi_type_id type, void* coms, enum end_com_id com_id) {
+end_com_generic*
+end_poi_coms_get_com(enum end_poi_type_id type, end_com_group_generic* coms, enum end_com_id com_id) {
   return end_poi_get_com(&(struct end_poi){.type = type, .coms = coms}, com_id);
 }
 

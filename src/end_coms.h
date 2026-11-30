@@ -25,7 +25,10 @@ enum end_com_id;
 // char* end_com_group_%n_%d_to_json(const struct end_com_group_%n_%d* coms)
 // int end_com_group_%n_%d_from_json(struct end_com_group_%n_%d* coms, const jsmntok_t* jsmn, const char* json)
 // void end_com_group_%n_%d_cleanup(struct end_com_group_%n_%d* coms)
-// void* end_com_group_%n_%d_get_com(struct end_com_group_%n_%d* coms, enum end_com_id com_id);
+// end_com* end_com_group_%n_%d_get_com(struct end_com_group_%n_%d* coms, enum end_com_id com_id);
+
+typedef void end_com_generic;
+typedef void end_com_group_generic;
 
 #include "ref/end_coms.ref.h"
 #include "ref/end_com_groups.ref.h"

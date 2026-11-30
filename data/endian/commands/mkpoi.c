@@ -88,7 +88,7 @@
     return;
   }
 
-  void* coms = end_poi_coms_init(type);
+  end_com_group_generic* coms = end_poi_coms_init(type);
   struct end_com_endian_pos* pos = end_poi_coms_get_com(type, coms, END_COM_ENDIAN_POS);
 
   if (pos == NULL) {

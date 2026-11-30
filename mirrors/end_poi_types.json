@@ -61,9 +61,9 @@
         },
         "}",
         "",
-        "void*",
+        "end_com_group_generic*",
         "end_poi_coms_init(enum end_poi_type_id type) {",
-        "  void* coms;",
+        "  end_com_group_generic* coms;",
         "  ",
         "  switch (type) {",
         {
@@ -84,7 +84,7 @@
         "}",
         "",
         "char*",
-        "end_poi_coms_to_json(enum end_poi_type_id type, const void* coms) {",
+        "end_poi_coms_to_json(enum end_poi_type_id type, const end_com_group_generic* coms) {",
         "  switch (type) {",
         {
           "tag": "end_poi_type",
@@ -99,7 +99,7 @@
         "}",
         "",
         "int",
-        "end_poi_coms_from_json(enum end_poi_type_id type, void* coms, const jsmntok_t* jsmn, const char* json) {",
+        "end_poi_coms_from_json(enum end_poi_type_id type, end_com_group_generic* coms, const jsmntok_t* jsmn, const char* json) {",
         "  switch (type) {",
         {
           "tag": "end_poi_type",
@@ -114,7 +114,7 @@
         "}",
         "",
         "void",
-        "end_poi_coms_cleanup(enum end_poi_type_id type, void* coms) {",
+        "end_poi_coms_cleanup(enum end_poi_type_id type, end_com_group_generic* coms) {",
         "  switch (type) {",
         {
           "tag": "end_poi_type",
@@ -130,7 +130,7 @@
         "  }",
         "}",
         "",
-        "void*",
+        "end_com_generic*",
         "end_poi_get_com(struct end_poi* poi, enum end_com_id com_id) {",
         "  switch (poi->type) {",
         {

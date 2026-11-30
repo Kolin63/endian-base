@@ -50,10 +50,6 @@
         "",
         "__PREPROC_SRC__",
         "",
-        "#define QUOTE \"\\\"\"",
-        "#define OPEN_QUOTE \"\\\"\"",
-        "#define CLOSED_QUOTE \"\\\"\"",
-        "",
         {
           "tag": "end_com_new",
           "format": [

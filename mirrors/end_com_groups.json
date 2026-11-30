@@ -46,10 +46,6 @@
         "#include \"base/str_cat_arr.h\"",
         "#include \"endapi/json_macros.h\"",
         "",
-        "#define QUOTE \"\\\"\"",
-        "#define OPEN_QUOTE \"\\\"\"",
-        "#define CLOSED_QUOTE \"\\\"\"",
-        "",
         "// forward declarations",
         {
           "tag": "end_com_group",

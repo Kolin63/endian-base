@@ -2,11 +2,16 @@
 
 #include <stdlib.h>
 
+#define JSMN_HEADER
+#include <concord/jsmn.h>
+#include <jsmn_iterator.h>
 #include <log.h>
 #include <registry.h>
 
 #include "end_pos.h"
 #include "ref/end_poi_types.ref.h"
+#include "str_cat_arr.h"
+#include "endapi/json_macros.h"
 
 // forward decl
 void end_poi_cleanup_coms(enum end_poi_type_id type, void* coms);
@@ -93,6 +98,77 @@ end_poi_add(enum end_poi_type_id type, void* coms) {
   }
 
   return poi_heap;
+}
+
+char*
+end_poi_to_json(const struct end_poi* poi) {
+  const char* type = end_poi_type_to_str(poi->type);
+  char* coms = end_poi_coms_to_json(poi->type, &poi->coms);
+
+  if (coms == NULL) {
+    log_error("POI has null coms");
+    coms = strdup("{" OPEN_QUOTE "error" CLOSED_QUOTE ": " OPEN_QUOTE "NULL" CLOSED_QUOTE "}");
+  }
+  if (type == NULL) {
+    log_error("POI has null type");
+    type = "NULL";
+  }
+
+  const char* arr[] = {
+    "{\n"
+    "  " OPEN_QUOTE "type" CLOSED_QUOTE ": ",
+    OPEN_QUOTE,
+    type,
+    CLOSED_QUOTE ",\n",
+    "  " OPEN_QUOTE "coms" CLOSED_QUOTE ": ",
+    coms,
+    "\n"
+    "}",
+  };
+
+  char* cat = str_cat_arr(arr, sizeof(arr));
+
+  free(coms);
+
+  return cat;
+}
+
+int
+end_poi_from_json(struct end_poi* poi, const jsmntok_t* jsmn, const char* json) {
+  int error = 0;
+
+  poi = &(struct end_poi){};
+
+  const jsmntok_t* coms_jsmn = NULL;
+
+  struct jsmn_iterator iter;
+  jsmn_iterator_init(&iter, jsmn, json);
+
+  END_JSON_CHECK_OBJECT_RET(iter, error++; return error);
+
+  while (jsmn_iterator_next(&iter)) {
+    if (strcmp(iter.key, "type") == 0) {
+      END_JSON_CHECK_STRING(iter);
+      char* str = jsmn_iterator_get_string_heap(json, iter.val);
+      poi->type = end_poi_type_id_get(str);
+      free(str);
+    } else if (strcmp(iter.key, "coms") == 0) {
+      END_JSON_CHECK_OBJECT(iter);
+      coms_jsmn = iter.val;
+    } else {
+      error++;
+      log_error("Unknown object %s", iter.key);
+    }
+  }
+
+  if (!end_poi_type_verify(poi->type)) {
+    log_error("Invalid POI type %i", poi->type);
+    return 1;
+  }
+
+  error += end_poi_coms_from_json(poi->type, &poi->coms, coms_jsmn, json);
+
+  return error;
 }
 
 void*

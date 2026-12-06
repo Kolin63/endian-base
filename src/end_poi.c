@@ -36,15 +36,15 @@ end_poi_cmp(const end_poi_ptr* a, const end_poi_ptr* b) {
   if (a_pos == NULL) return -1;
   if (b_pos == NULL) return 1;
 
-  const int ax = a_pos->x;
-  const int ay = a_pos->y;
-  const int bx = b_pos->x;
-  const int by = b_pos->y;
+  const int alat = a_pos->lat;
+  const int alon = a_pos->lon;
+  const int blat = b_pos->lat;
+  const int blon = b_pos->lon;
 
-  const int y_cmp = (ay < by) * -1 + (ay > by) * 1;
-  const int x_cmp = (ax < bx) * -1 + (ax > bx) * 1;
+  const int lat_cmp = (alat < blat) * -1 + (alat > blat) * 1;
+  const int lon_cmp = (alon < blon) * -1 + (alon > blon) * 1;
 
-  return (y_cmp != 0) * y_cmp + (y_cmp == 0) * x_cmp;
+  return (lat_cmp != 0) * lat_cmp + (lat_cmp == 0) * lon_cmp;
 }
 
 static void

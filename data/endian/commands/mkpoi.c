@@ -22,14 +22,14 @@
       },
       (struct command_option){
         .type = DISCORD_APPLICATION_OPTION_INTEGER,
-        .name = "x",
-        .description = "X coordinate (longitude)",
+        .name = "lat",
+        .description = "Latitude",
         .required = true,
       },
       (struct command_option){
         .type = DISCORD_APPLICATION_OPTION_INTEGER,
-        .name = "y",
-        .description = "Y coordinate (latitude)",
+        .name = "lon",
+        .description = "Longitude",
         .required = true,
       },
     },
@@ -44,8 +44,10 @@
 #mir_tag_start command_cb
 #mir_tag_data mkpoi
 {
-  int x, y;
-  bool x_set, y_set;
+  int lat;
+  int lon;
+  bool lat_set = false;
+  bool lon_set = false;
   enum end_poi_type_id type = END_POI_UNKNOWN_;
 
   unsigned long uuid = command_event_get_uuid(event);
@@ -58,27 +60,27 @@
         return;
       }
     }
-    else GET_COMMAND_OPTION("x") {
+    else GET_COMMAND_OPTION("lat") {
       int err;
-      x = str_to_i32(value, &err);
+      lat = str_to_i32(value, &err);
       if (err != STRINT_OK) {
-        command_basic_response(client, event, true, "Invalid X coordinate");
+        command_basic_response(client, event, true, "Invalid latitude");
         return;
       }
-      x_set = true;
+      lat_set = true;
     }
-    else GET_COMMAND_OPTION("y") {
+    else GET_COMMAND_OPTION("lon") {
       int err;
-      y = str_to_i32(value, &err);
+      lon = str_to_i32(value, &err);
       if (err != STRINT_OK) {
-        command_basic_response(client, event, true, "Invalid Y coordinate");
+        command_basic_response(client, event, true, "Invalid longitude");
         return;
       }
-      y_set = true;
+      lon_set = true;
     }
   }
 
-  if (x_set == false || y_set == false) {
+  if (lat_set == false || lon_set == false) {
     command_basic_response(client, event, true, "Invalid coordinates");
     return;
   }
@@ -97,8 +99,8 @@
     return;
   }
 
-  pos->x = x;
-  pos->y = y;
+  pos->lat = lat;
+  pos->lon = lon;
 
   struct end_poi* poi = end_poi_add(type, coms);
 

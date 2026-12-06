@@ -5,7 +5,7 @@
 
 struct end_com_endian_pos;
 
-#define END_POS_HR_BUF_LEN 32
+#define END_POS_HR_BUF_LEN 48
 
 // formats pos into string of (x, y). buf must be length END_POS_HR_BUF_LEN.
 char* end_pos_hr(char buf[END_POS_HR_BUF_LEN], const struct end_com_endian_pos* pos);

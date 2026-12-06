@@ -13,20 +13,20 @@
 (struct command){
   .type = DISCORD_APPLICATION_CHAT_INPUT,
   .name = "move",
-  .description = "Move somewhere (see `/lspoi`)",
+  .description = "Move somewhere (see /lspois)",
   .options = (struct command_options){
     .len = 2,
     .arr = (struct command_option[]){
       (struct command_option){
         .type = DISCORD_APPLICATION_OPTION_INTEGER,
-        .name = "x",
-        .description = "X coordinate (longitude)",
+        .name = "lat",
+        .description = "Latitude",
         .required = true,
       },
       (struct command_option){
         .type = DISCORD_APPLICATION_OPTION_INTEGER,
-        .name = "y",
-        .description = "Y coordinate (latitude)",
+        .name = "lon",
+        .description = "Longitude",
         .required = true,
       },
     },
@@ -38,41 +38,43 @@
 #mir_tag_start command_cb
 #mir_tag_data move
 {
-  int x, y;
-  bool x_set, y_set;
+  int lat;
+  int lon;
+  bool lat_set = false;
+  bool lon_set = false;
 
   unsigned long uuid = command_event_get_uuid(event);
 
   GET_COMMAND_OPTIONS(event) {
-    GET_COMMAND_OPTION("x") {
+    GET_COMMAND_OPTION("lat") {
       int err;
-      x = str_to_i32(value, &err);
+      lat = str_to_i32(value, &err);
       if (err != STRINT_OK) {
-        command_basic_response(client, event, true, "Invalid X coordinate");
+        command_basic_response(client, event, true, "Invalid latitude");
         return;
       }
-      x_set = true;
+      lat_set = true;
     }
-    else GET_COMMAND_OPTION("y") {
+    else GET_COMMAND_OPTION("lon") {
       int err;
-      y = str_to_i32(value, &err);
+      lon = str_to_i32(value, &err);
       if (err != STRINT_OK) {
-        command_basic_response(client, event, true, "Invalid Y coordinate");
+        command_basic_response(client, event, true, "Invalid longitude");
         return;
       }
-      y_set = true;
+      lon_set = true;
     }
   }
 
-  if (x_set == false || y_set == false) {
+  if (lat_set == false || lon_set == false) {
     command_basic_response(client, event, true, "Invalid coordinates");
     return;
   }
 
   struct end_player* player = end_player_get(uuid);
   struct end_com_endian_pos pos = player->coms.endian_pos;
-  pos.x = x;
-  pos.y = y;
+  pos.lat = lat;
+  pos.lon = lon;
 
   char pos_buf[END_POS_HR_BUF_LEN];
   end_pos_hr(pos_buf, &pos);

@@ -1,8 +1,8 @@
 #mir_tag_start end_com
 #mir_tag_data pos
 {
-  int x;
-  int y;
+  int lat;
+  int lon;
 }
 #mir_tag_end
 
@@ -20,10 +20,10 @@
   char buf[STRINT_32];
 
   const char* arr[] = {
-    "{" OPEN_QUOTE "x" CLOSED_QUOTE ": ",
-    i32_to_str(buf, x->x),
-    ", " OPEN_QUOTE "y" CLOSED_QUOTE ": ",
-    i32_to_str(buf, x->y),
+    "{" OPEN_QUOTE "lat" CLOSED_QUOTE ": ",
+    i32_to_str(buf, x->lat),
+    ", " OPEN_QUOTE "lon" CLOSED_QUOTE ": ",
+    i32_to_str(buf, x->lon),
     "}",
   };
 
@@ -37,7 +37,8 @@
 {
   int error = 0;
 
-  bool x_set, y_set;
+  bool lat_set = false;
+  bool lon_set = false;
 
   struct jsmn_iterator iter;
   jsmn_iterator_init(&iter, jsmn, json);
@@ -45,42 +46,42 @@
   END_JSON_CHECK_OBJECT_RET(iter, error++; return error);
 
   while (jsmn_iterator_next(&iter)) {
-    if (strcmp(iter.key, "x") == 0) {
+    if (strcmp(iter.key, "lat") == 0) {
       END_JSON_CHECK_NUMBER(iter);
       char buf[STRINT_32];
       jsmn_iterator_get_string(buf, sizeof(buf), json, iter.val);
       int this_error;
-      x->x = str_to_i32(buf, &this_error);
+      x->lat = str_to_i32(buf, &this_error);
       if (this_error != STRINT_OK) {
-        log_error("endian_pos.x: strint error %i", this_error);
+        log_error("endian_pos.lat: strint error %i", this_error);
         error += this_error;
         continue;
       }
-      x_set = true;
-    } else if (strcmp(iter.key, "y") == 0) {
+      lat_set = true;
+    } else if (strcmp(iter.key, "lon") == 0) {
       END_JSON_CHECK_NUMBER(iter);
       char buf[STRINT_32];
       jsmn_iterator_get_string(buf, sizeof(buf), json, iter.val);
       int this_error;
-      x->y = str_to_i32(buf, &this_error);
+      x->lon = str_to_i32(buf, &this_error);
       if (this_error != STRINT_OK) {
-        log_error("endian_pos.y: strint error %i", this_error);
+        log_error("endian_pos.lon: strint error %i", this_error);
         error += this_error;
         continue;
       }
-      y_set = true;
+      lon_set = true;
     } else {
       error++;
       log_error("endian_pos: Unknown object %s", iter.key);
     }
   }
 
-  if (!x_set) {
-    log_error("endian_pos: x not set");
+  if (!lat_set) {
+    log_error("endian_pos: lat not set");
     error++;
   }
-  if (!y_set) {
-    log_error("endian_pos: y not set");
+  if (!lon_set) {
+    log_error("endian_pos: lon not set");
     error++;
   }
 

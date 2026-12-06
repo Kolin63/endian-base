@@ -148,14 +148,22 @@ end_poi_load(const char* file_path) {
   fclose(file);
   jsmntok_t* jsmn = fileio_read_json(json);
 
-  struct end_poi poi;
-  int err = end_poi_from_json(&poi, jsmn, json);
-  if (err != 0) {
+  if (jsmn == NULL) {
     log_error("Could not load POI.\nfile: %s\njson: %s", file_path, json);
     free(json);
     return NULL;
   }
 
+  struct end_poi poi;
+  int err = end_poi_from_json(&poi, jsmn, json);
+  if (err != 0) {
+    log_error("Could not load POI.\nfile: %s\njson: %s", file_path, json);
+    free(jsmn);
+    free(json);
+    return NULL;
+  }
+
+  free(jsmn);
   free(json);
 
   return end_poi_add(poi.type, poi.coms);

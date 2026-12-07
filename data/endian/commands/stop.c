@@ -3,7 +3,7 @@
 #mir_tag_start PREPROC
 #include <log.h>
 
-#include <endapi/exit.h>
+#include <engine/exit.h>
 #mir_tag_end
 
 #mir_tag_start command

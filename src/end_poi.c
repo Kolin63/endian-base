@@ -13,9 +13,9 @@
 #include "end_pos.h"
 #include "ref/end_poi_types.ref.h"
 #include "str_cat_arr.h"
-#include "endapi/json_macros.h"
-#include "endapi/save.h"
-#include "endapi/fileio.h"
+#include "engine/json_macros.h"
+#include "engine/save.h"
+#include "engine/fileio.h"
 #include "ref/instance_dir.h"
 
 // forward decl

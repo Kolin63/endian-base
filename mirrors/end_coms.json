@@ -46,7 +46,7 @@
         "#include <strint.h>",
         "",
         "#include \"base/str_cat_arr.h\"",
-        "#include \"endapi/json_macros.h\"",
+        "#include \"engine/json_macros.h\"",
         "",
         "__PREPROC_SRC__",
         "",

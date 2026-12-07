@@ -1,7 +1,7 @@
 // https://docs.discord.com/developers/interactions/application-commands
 
 #mir_tag_start PREPROC
-#include <endapi/function.h>
+#include <engine/function.h>
 
 #include "base/end_data.h"
 #mir_tag_end

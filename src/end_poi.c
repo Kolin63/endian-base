@@ -175,6 +175,19 @@ end_poi_load_all() {
   dir_load(INSTANCE_DIR "/save/endian/pois", end_poi_load(file_path));
 }
 
+struct end_poi*
+end_poi_get(const struct end_com_endian_pos* pos) {
+  struct end_poi key = {
+    .type = END_POI_ENDIAN_GENERIC_POI,
+    .coms = &(struct end_com_group_endian_generic_poi){
+      .endian_pos = *pos,
+    },
+  };
+  end_poi_ptr ptr = &key;
+  end_poi_ptr* result = registry_ktov(&reg, &ptr);
+  return *result;
+}
+
 char*
 end_poi_to_json(const struct end_poi* poi) {
   const char* type = end_poi_type_to_str(poi->type);

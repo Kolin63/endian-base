@@ -23,6 +23,7 @@ void end_poi_save(const struct end_poi* poi);
 void end_poi_save_all();
 struct end_poi* end_poi_load(const char* file_path);
 void end_poi_load_all();
+struct end_poi* end_poi_get(const struct end_com_endian_pos* pos);
 char* end_poi_to_json(const struct end_poi* poi);
 int end_poi_from_json(struct end_poi* poi, const jsmntok_t* jsmn, const char* json);
 

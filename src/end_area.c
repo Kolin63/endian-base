@@ -41,6 +41,7 @@ end_area_get_tile_info(const struct end_com_endian_pos* pos) {
 
   return (struct discord_embed){
     .title = (char*)title,
+    .color = 0xcddf6c,
     .thumbnail = &(struct discord_embed_thumbnail){
       .url = (char*)thumbnail,
     },

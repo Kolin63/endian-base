@@ -7,7 +7,7 @@
 #include "ref/end_poi_types.ref.h"
 
 // for each type: END_POI_%N_%D
-enum end_poi_type_id;
+// enum end_poi_type_id;
 
 struct end_poi {
   enum end_poi_type_id type;

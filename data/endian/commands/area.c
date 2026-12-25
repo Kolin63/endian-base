@@ -23,6 +23,7 @@
         .name = "scale",
         .description = "The scale of the area",
         .required = false,
+        .optionally_required = true,
         .choices = (struct discord_application_command_option_choices){
           .size = 3,
           .array = (struct discord_application_command_option_choice[]){
@@ -46,7 +47,7 @@
 }
 #mir_tag_end
 
-// void (struct discord* client, const struct discord_interaction* event)
+// void (struct discord* client, const struct command_event* event)
 #mir_tag_start command_cb
 #mir_tag_data area
 {
@@ -65,20 +66,15 @@
     return;
   }
 
-  struct discord_embed embeds[] = {
-    end_area_get_info(scale, uuid),
-  };
-
-  struct discord_interaction_response params = {
-    .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,
-    .data = &(struct discord_interaction_callback_data){
-      .embeds = &(struct discord_embeds){
-        .size = 1,
-        .array = embeds,
+  struct command_response params = {
+    .embeds = &(struct discord_embeds){
+      .size = 1,
+      .array = (struct discord_embed[]){
+        end_area_get_info(scale, uuid),
       },
     },
   };
 
-  discord_create_interaction_response(client, event->id, event->token, &params, NULL);
+  command_response(client, event, &params);
 }
 #mir_tag_end

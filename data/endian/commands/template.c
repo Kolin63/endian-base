@@ -36,6 +36,7 @@
         .description = "1-100 character description",
 
         .required = false,
+        .optionally_required = false,
 
         // Choices for the user to pick from, max 25.
         .choices = (struct discord_application_command_option_choices){
@@ -90,7 +91,7 @@
 }
 #mir_tag_end
 
-// void (struct discord* client, const struct discord_interaction* event)
+// void (struct discord* client, const struct command_event* event)
 #mir_tag_start command_cb
 #mir_tag_data << SET_ID>>
 {
@@ -102,13 +103,6 @@
     }
   }
 
-  struct discord_interaction_response params = {
-    .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,
-    .data = &(struct discord_interaction_callback_data){
-      .content = "hello, world!",
-    },
-  };
-
-  discord_create_interaction_response(client, event->id, event->token, &params, NULL);
+  command_basic_response(client, event, false, "hello, world!");
 }
 #mir_tag_end

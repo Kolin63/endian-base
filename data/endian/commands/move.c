@@ -5,7 +5,6 @@
 
 #include "base/end_player.h"
 #include "base/end_pos.h"
-#include "engine/get_command_options.h"
 #mir_tag_end
 
 #mir_tag_start command
@@ -34,7 +33,7 @@
 }
 #mir_tag_end
 
-// void (struct discord* client, const struct discord_interaction* event)
+// void (struct discord* client, const struct command_event* event)
 #mir_tag_start command_cb
 #mir_tag_data move
 {
@@ -54,8 +53,7 @@
         return;
       }
       lat_set = true;
-    }
-    else GET_COMMAND_OPTION("lon") {
+    } else GET_COMMAND_OPTION("lon") {
       int err;
       lon = str_to_i32(value, &err);
       if (err != STRINT_OK) {
@@ -72,24 +70,17 @@
   }
 
   struct end_player* player = end_player_get(uuid);
-  struct end_com_endian_pos pos = player->coms.endian_pos;
-  pos.lat = lat;
-  pos.lon = lon;
+  struct end_com_endian_pos* pos = &player->coms.endian_pos;
+  pos->lat = lat;
+  pos->lon = lon;
 
   char pos_buf[END_POS_HR_BUF_LEN];
-  end_pos_hr(pos_buf, &pos);
+  end_pos_hr(pos_buf, pos);
 
   char buf[16 + sizeof(pos_buf)];
   strcpy(buf, "Moved to ");
   strcat(buf, pos_buf);
 
-  struct discord_interaction_response params = {
-    .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,
-    .data = &(struct discord_interaction_callback_data){
-      .content = buf,
-    },
-  };
-
-  discord_create_interaction_response(client, event->id, event->token, &params, NULL);
+  command_basic_response(client, event, true, buf);
 }
 #mir_tag_end

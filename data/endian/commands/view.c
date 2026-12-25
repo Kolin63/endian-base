@@ -23,13 +23,14 @@
         .name = "player",
         .description = "The player to view",
         .required = false,
+        .optionally_required = true,
       }
     }
   }
 }
 #mir_tag_end
 
-// void (struct discord* client, const struct discord_interaction* event)
+// void (struct discord* client, const struct command_event* event)
 #mir_tag_start command_cb
 #mir_tag_data view
 {
@@ -43,14 +44,7 @@
 
   struct end_player* player = end_player_get(uuid);
   if (player == NULL) {
-    struct discord_interaction_response params = {
-      .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,
-      .data = &(struct discord_interaction_callback_data){
-        .flags = DISCORD_MESSAGE_EPHEMERAL,
-        .content = "Could not get provided player",
-      }};
-
-    discord_create_interaction_response(client, event->id, event->token, &params, NULL);
+    command_basic_response(client, event, true, "Could not get provided player");
     log_error("Could not get player %zi", uuid);
     return;
   }
@@ -68,17 +62,14 @@
     },
   };
 
-  struct discord_interaction_response params = {
-    .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,
-    .data = &(struct discord_interaction_callback_data){
-      .embeds = &(struct discord_embeds){
-        .size = sizeof(embeds) / sizeof *embeds,
-        .array = embeds,
-      },
+  struct command_response params = {
+    .embeds = &(struct discord_embeds){
+      .size = sizeof(embeds) / sizeof *embeds,
+      .array = embeds,
     },
   };
 
-  discord_create_interaction_response(client, event->id, event->token, &params, NULL);
+  command_response(client, event, &params);
 
   free(buf);
 }

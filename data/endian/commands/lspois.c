@@ -23,7 +23,7 @@
 }
 #mir_tag_end
 
-// void (struct discord* client, const struct discord_interaction* event)
+// void (struct discord* client, const struct command_event* event)
 #mir_tag_start command_cb
 #mir_tag_data lspois
 {
@@ -65,14 +65,6 @@
     strcat(buf, tmpbuf);
   }
 
-  struct discord_interaction_response params = {
-    .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,
-    .data = &(struct discord_interaction_callback_data){
-      .content = buf,
-      .flags = DISCORD_MESSAGE_EPHEMERAL,
-    },
-  };
-
-  discord_create_interaction_response(client, event->id, event->token, &params, NULL);
+  command_basic_response(client, event, true, buf);
 }
 #mir_tag_end

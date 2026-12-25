@@ -40,7 +40,7 @@
 }
 #mir_tag_end
 
-// void (struct discord* client, const struct discord_interaction* event)
+// void (struct discord* client, const struct command_event* event)
 #mir_tag_start command_cb
 #mir_tag_data mkpoi
 {
@@ -59,8 +59,7 @@
         command_basic_response(client, event, true, "Invalid POI type");
         return;
       }
-    }
-    else GET_COMMAND_OPTION("lat") {
+    } else GET_COMMAND_OPTION("lat") {
       int err;
       lat = str_to_i32(value, &err);
       if (err != STRINT_OK) {
@@ -68,8 +67,7 @@
         return;
       }
       lat_set = true;
-    }
-    else GET_COMMAND_OPTION("lon") {
+    } else GET_COMMAND_OPTION("lon") {
       int err;
       lon = str_to_i32(value, &err);
       if (err != STRINT_OK) {
@@ -117,14 +115,6 @@
   strcpy(buf, "Added POI at ");
   strcat(buf, pos_buf);
 
-  struct discord_interaction_response params = {
-    .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,
-    .data = &(struct discord_interaction_callback_data){
-      .content = buf,
-      .flags = DISCORD_MESSAGE_EPHEMERAL,
-    },
-  };
-
-  discord_create_interaction_response(client, event->id, event->token, &params, NULL);
+  command_basic_response(client, event, true, buf);
 }
 #mir_tag_end

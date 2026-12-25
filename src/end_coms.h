@@ -14,7 +14,7 @@
 
 // enum value defined for each com:
 // END_COM_%N_%D
-enum end_com_id;
+// enum end_com_id;
 
 // structs defined for each com group:
 //   struct end_com_group_%n_%d %n_%d {%t};

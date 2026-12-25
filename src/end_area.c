@@ -26,7 +26,7 @@ end_area_scale_get(const char* str) {
 static struct discord_embed
 end_area_get_tile_info(const struct end_com_endian_pos* pos) {
   const char* title = "Tile";
-  const char* thumbnail = end_asset("template-poi");
+  // const char* thumbnail = end_asset("template-poi");
 
   struct end_poi* poi = end_poi_get(pos);
   if (poi != NULL) {
@@ -35,16 +35,16 @@ end_area_get_tile_info(const struct end_com_endian_pos* pos) {
       title = name->name;
     }
     if (poi->type = END_POI_ENDIAN_CITY) {
-      thumbnail = end_asset("city");
+      // thumbnail = end_asset("city");
     }
   }
 
   return (struct discord_embed){
     .title = (char*)title,
     .color = 0xcddf6c,
-    .thumbnail = &(struct discord_embed_thumbnail){
-      .url = (char*)thumbnail,
-    },
+    // .thumbnail = &(struct discord_embed_thumbnail){
+    //   .url = (char*)thumbnail,
+    // },
   };
 }
 

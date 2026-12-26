@@ -59,7 +59,8 @@
         command_basic_response(client, event, true, "Invalid POI type");
         return;
       }
-    } else GET_COMMAND_OPTION("lat") {
+    }
+    else GET_COMMAND_OPTION("lat") {
       int err;
       lat = str_to_i32(value, &err);
       if (err != STRINT_OK) {
@@ -67,7 +68,8 @@
         return;
       }
       lat_set = true;
-    } else GET_COMMAND_OPTION("lon") {
+    }
+    else GET_COMMAND_OPTION("lon") {
       int err;
       lon = str_to_i32(value, &err);
       if (err != STRINT_OK) {

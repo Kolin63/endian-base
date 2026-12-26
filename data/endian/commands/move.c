@@ -53,7 +53,8 @@
         return;
       }
       lat_set = true;
-    } else GET_COMMAND_OPTION("lon") {
+    }
+    else GET_COMMAND_OPTION("lon") {
       int err;
       lon = str_to_i32(value, &err);
       if (err != STRINT_OK) {

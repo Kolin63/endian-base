@@ -92,9 +92,9 @@ end_area_get_tile_info(struct discord* client,
           .description = lists,
           .color = 0xcddf6c,
           .thumbnail =
-              (thumbnail == NULL)
-                  ? NULL
-                  : &(struct discord_embed_thumbnail){.url = (char*)thumbnail},
+            (thumbnail == NULL)
+              ? NULL
+              : &(struct discord_embed_thumbnail){.url = (char*)thumbnail},
         },
       },
     },

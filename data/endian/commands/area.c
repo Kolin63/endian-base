@@ -66,14 +66,18 @@
     return;
   }
 
-  struct command_response params = {
-    .embeds = &(struct discord_embeds){
+  struct command_response params = (struct command_response){
+    .embeds = (struct discord_embeds){
       .size = 1,
       .array = (struct discord_embed[]){
-        end_area_get_info(scale, uuid),
+        (struct discord_embed){
+          .thumbnail = &(struct discord_embed_thumbnail){},
+        },
       },
     },
   };
+
+  end_area_get_info(&params, scale, uuid);
 
   command_response(client, event, &params);
 }

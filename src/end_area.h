@@ -3,6 +3,8 @@
 
 #include <concord/discord.h>
 
+#include "engine/command.h"
+
 enum end_area_scale {
   END_AREA_UNKNOWN_,
   END_AREA_TILE,
@@ -11,6 +13,6 @@ enum end_area_scale {
 };
 
 enum end_area_scale end_area_scale_get(const char* str);
-struct discord_embed end_area_get_info(enum end_area_scale scale, unsigned long uuid);
+void end_area_get_info(struct command_response* params, enum end_area_scale scale, unsigned long uuid);
 
 #endif

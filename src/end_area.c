@@ -9,6 +9,7 @@
 #include "end_poi.h"
 #include "end_assets.h"
 #include "end_player.h"
+#include "engine/command.h"
 
 enum end_area_scale
 end_area_scale_get(const char* str) {
@@ -23,10 +24,13 @@ end_area_scale_get(const char* str) {
   }
 }
 
-static struct discord_embed
-end_area_get_tile_info(const struct end_com_endian_pos* pos) {
+void
+end_area_get_tile_info(struct command_response* params, const struct end_com_endian_pos* pos) {
+  if (params->embeds.size != 1) return;
+  struct discord_embed* embed = params->embeds.array + 0;
+
   const char* title = "Tile";
-  // const char* thumbnail = end_asset("template-poi");
+  const char* thumbnail = NULL;
 
   struct end_poi* poi = end_poi_get(pos);
   if (poi != NULL) {
@@ -34,50 +38,47 @@ end_area_get_tile_info(const struct end_com_endian_pos* pos) {
     if (name != NULL) {
       title = name->name;
     }
-    if (poi->type = END_POI_ENDIAN_CITY) {
-      // thumbnail = end_asset("city");
-    }
+    if (poi->type = END_POI_ENDIAN_CITY) thumbnail = end_asset("city");
+    else if (poi->type = END_POI_ENDIAN_QUARRY) thumbnail = end_asset("quarry");
   }
 
-  return (struct discord_embed){
-    .title = (char*)title,
-    .color = 0xcddf6c,
-    // .thumbnail = &(struct discord_embed_thumbnail){
-    //   .url = (char*)thumbnail,
-    // },
-  };
+  if (thumbnail == NULL) thumbnail = end_asset("template-poi");
+
+  embed->title = (char*)title;
+  embed->color = 0xcddf6c;
+  embed->thumbnail->url = (char*)thumbnail;
+
+  return;
 }
 
-static struct discord_embed
-end_area_get_planet_info() {
-  return (struct discord_embed){
-    .title = "Coming Soon:tm:",
-  };
+void
+end_area_get_planet_info(struct command_response* params) {
+  params->content = "Coming Soon:tm:";
+  params->flags = DISCORD_MESSAGE_EPHEMERAL;
 }
 
-static struct discord_embed
-end_area_get_system_info() {
-  return (struct discord_embed){
-    .title = "Coming Soon:tm:",
-  };
+void
+end_area_get_system_info(struct command_response* params) {
+  params->content = "Coming Soon:tm:";
+  params->flags = DISCORD_MESSAGE_EPHEMERAL;
 }
 
-struct discord_embed
-end_area_get_info(enum end_area_scale scale, unsigned long uuid) {
+void
+end_area_get_info(struct command_response* params, enum end_area_scale scale, unsigned long uuid) {
   struct end_player* player = end_player_get(uuid);
   const struct end_com_endian_pos* pos = end_com_group_endian_player_get_com(&player->coms, END_COM_ENDIAN_POS);
   if (pos == NULL) {
-    return (struct discord_embed){
-      .title = "bad position",
-    };
+    params->content = "bad position";
+    params->flags = DISCORD_MESSAGE_EPHEMERAL;
+    return;
   }
 
   switch (scale) {
   case END_AREA_TILE:
-    return end_area_get_tile_info(pos);
+    return end_area_get_tile_info(params, pos);
   case END_AREA_PLANET:
-    return end_area_get_planet_info();
+    return end_area_get_planet_info(params);
   case END_AREA_SYSTEM:
-    return end_area_get_system_info();
+    return end_area_get_system_info(params);
   }
 }

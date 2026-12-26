@@ -63,7 +63,7 @@
   };
 
   struct command_response params = {
-    .embeds = &(struct discord_embeds){
+    .embeds = (struct discord_embeds){
       .size = sizeof(embeds) / sizeof *embeds,
       .array = embeds,
     },

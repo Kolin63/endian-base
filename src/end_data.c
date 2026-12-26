@@ -30,6 +30,7 @@ end_save_data() {
   log_info("Saving data from endian!");
 
   end_poi_save_all();
+  end_player_save_all();
 
   log_info("Done saving data from endian!");
 }

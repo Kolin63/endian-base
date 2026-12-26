@@ -88,37 +88,42 @@ end_player_load(struct end_player* elem) {
   if (save_read("endian", "players", uuid, "json", &json) != 0) {
     free(json);
     log_info("Creating new player save for %s", uuid);
-    elem->coms = (struct end_com_group_endian_player){};
     end_com_group_endian_player_new(&elem->coms);
     return;
   }
 
   jsmntok_t* jsmn = fileio_read_json(json);
 
-  struct jsmn_iterator iter;
-  jsmn_iterator_init(&iter, jsmn, json);
-
-  while (jsmn_iterator_next(&iter)) {
+  if (end_com_group_endian_player_from_json(&elem->coms, jsmn, json) != 0) {
+    log_error("Could not load player %s (%s). JSON: %s",
+              elem->user->username, uuid, json);
+    return;
   }
+
+  free(jsmn);
+  free(json);
 
   log_info("Loading player %s (%s)", elem->user->username, uuid);
 }
 
 void
 end_player_save(const struct end_player* elem) {
-  const char* arr[] = {
-    "{",
-    "}",
-  };
+  char* json = end_com_group_endian_player_to_json(&elem->coms);
+  char* pretty = fileio_prettify_json(json);
+  if (pretty == NULL) {
+    log_error("Invalid JSON: %s", json);
+    free(json);
+    return;
+  }
 
-  char* cat = str_cat_arr(arr, sizeof(arr));
+  free(json);
 
   char uuid[UUID_STR_LEN];
   uuid_to_string(elem->user->uuid, uuid);
 
-  save_write("endian", "players", uuid, "json", cat);
+  save_write("endian", "players", uuid, "json", pretty);
 
-  free(cat);
+  free(pretty);
 
   log_info("Saving player %s", uuid);
 }

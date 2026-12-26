@@ -115,16 +115,24 @@ end_poi_save(const struct end_poi* poi) {
   }
 
   char* json = end_poi_to_json(poi);
-
-  char filename[END_POS_HR_BUF_LEN];
-  end_pos_hr_with_underscores(filename, pos);
-  int err = save_write("endian", "pois", filename, "json", json);
-
-  if (err != 0) {
-    log_error("Could not write POI. type %i. json:\n", poi->type, json);
+  char* pretty = fileio_prettify_json(json);
+  if (pretty == NULL) {
+    log_error("Invalid JSON: %s", json);
+    free(json);
+    return;
   }
 
   free(json);
+
+  char filename[END_POS_HR_BUF_LEN];
+  end_pos_hr_with_underscores(filename, pos);
+  int err = save_write("endian", "pois", filename, "json", pretty);
+
+  if (err != 0) {
+    log_error("Could not write POI. type %i. json:\n", poi->type, pretty);
+  }
+
+  free(pretty);
 }
 
 void

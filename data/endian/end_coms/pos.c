@@ -17,13 +17,14 @@
 #mir_tag_start end_com_to_json
 #mir_tag_data pos
 {
-  char buf[STRINT_32];
+  char lat[STRINT_32];
+  char lon[STRINT_32];
 
   const char* arr[] = {
     "{" OPEN_QUOTE "lat" CLOSED_QUOTE ": ",
-    i32_to_str(buf, x->lat),
+    i32_to_str(lat, x->lat),
     ", " OPEN_QUOTE "lon" CLOSED_QUOTE ": ",
-    i32_to_str(buf, x->lon),
+    i32_to_str(lon, x->lon),
     "}",
   };
 

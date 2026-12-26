@@ -98,7 +98,7 @@ end_poi_add(enum end_poi_type_id type, end_com_group_generic* coms) {
   if (registry_add(&reg, &poi_heap) == NULL) {
     char posbuf[END_POS_HR_BUF_LEN];
     end_pos_hr(posbuf, pos);
-    log_error("Could not registry POI %s", posbuf);
+    log_error("Could not register POI %s", posbuf);
     return NULL;
   }
 

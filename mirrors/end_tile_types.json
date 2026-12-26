@@ -1,0 +1,75 @@
+{
+  "id": "end_tile_types",
+  "files": [
+    {
+      "name": "end_tile_types.ref.h",
+      "format": [
+        "#ifndef END_BASE_END_TILE_TYPES_REF_H_",
+        "#define END_BASE_END_TILE_TYPES_REF_H_",
+        "",
+        "enum end_tile_type_id {",
+        "  END_TILE_UNKNOWN_,",
+        {
+          "tag": "end_tile_type",
+          "format": [
+            "  END_TILE_%N_%D,  // %B"
+          ]
+        },
+        "  END_TILE_MAX_,",
+        "};",
+        "",
+        "static const struct end_tile_type end_tile_types[] = {",
+        {
+          "tag": "end_tile_type",
+          "format": [
+            "[END_TILE_%N_%D] = %t,",
+            ""
+          ]
+        },
+        "};"
+      ]
+    },
+
+
+
+
+
+
+
+
+    {
+      "name": "end_tile_types.ref.c",
+      "format": [
+        "#include \"end_tile_types.ref.h\"",
+        "",
+        "const char*",
+        "end_tile_type_to_str(enum end_tile_type_id type) {",
+        "  switch (type) {",
+        {
+          "tag": "end_tile_type",
+          "format": [
+            "  case END_TILE_%N_%D: return \"%n_%d\";  // %B"
+          ]
+        },
+        "  default: return \"???\";",
+        "  }",
+        "}",
+        "",
+        "enum end_tile_type_id",
+        "end_tile_type_get(const char* str) {",
+        {
+          "tag": "end_tile_type",
+          "format": [
+            "%Astr",
+            "%A%n_%d",
+            "%Areturn END_TILE_%N_%D;  // %B",
+            "%Areturn END_TILE_UNKNOWN_;",
+            "%A"
+          ]
+        },
+        "  return END_TILE_UNKNOWN_;",
+        "}"
+      ]
+    }
+  ]
+}

@@ -185,6 +185,7 @@ end_poi_get(const struct end_com_endian_pos* pos) {
   };
   end_poi_ptr ptr = &key;
   end_poi_ptr* result = registry_ktov(&reg, &ptr);
+  if (result == NULL) return NULL;
   return *result;
 }
 

@@ -1,0 +1,85 @@
+{
+  "id": "end_listers",
+  "files": [
+    {
+      "name": "end_listers.ref.c",
+      "format": [
+        "#include <stddef.h>",
+        "#include <stdlib.h>",
+        "#include <string.h>",
+        "",
+        "#include \"base/end_listers.h\"",
+        "",
+        "__PREPROC__",
+        "",
+        "__PREPROC_SRC__",
+        "",
+        "struct gendata {",
+        "  char* ret_buf;",
+        "  size_t ret_len;",
+        "  ",
+        "};",
+        "",
+        "static void",
+        "gendata_do(struct gendata* gendata, char* buf) {",
+        "  gendata->ret_len += strlen(buf) + 2;",
+        "  gendata->ret_buf = realloc(gendata->ret_buf, gendata->ret_len + 1);",
+        "  strcat(gendata->ret_buf, buf);",
+        "  strcat(gendata->ret_buf, \"\\n\\n\");",
+        "  free(buf);",
+        "}",
+        "",
+
+        "/////////////////////////////////////////////////////////////////////",
+
+        {
+          "tag": "end_area_lister",
+          "format": [
+            "// %B",
+            "char*",
+            "end_area_lister_%n_%d_gen(const struct end_com_endian_pos* pos) {%t}",
+            ""
+          ]
+        },
+        "char*",
+        "end_area_listers_gen(const struct end_com_endian_pos* pos) {",
+        "  struct gendata gendata = {.ret_buf = strdup(\"\\0\"), .ret_len = 0};",
+        {
+          "tag": "end_area_lister",
+          "format": [
+            "  // %B (%n_%d)",
+            "  gendata_do(&gendata, end_area_lister_%n_%d_gen(pos));"
+          ]
+        },
+        "  return gendata.ret_buf;",
+        "}",
+
+        "/////////////////////////////////////////////////////////////////////",
+
+        {
+          "tag": "end_view_lister",
+          "format": [
+            "// %B",
+            "char*",
+            "end_view_lister_%n_%d_gen(const struct end_player* player) {%t}",
+            ""
+          ]
+        },
+        "char*",
+        "end_view_listers_gen(const struct end_player* player) {",
+        "  struct gendata gendata = {.ret_buf = strdup(\"\\0\"), .ret_len = 0};",
+        {
+          "tag": "end_view_lister",
+          "format": [
+            "  // %B (%n_%d)",
+            "  gendata_do(&gendata, end_view_lister_%n_%d_gen(player));"
+          ]
+        },
+        "  return gendata.ret_buf;",
+        "}",
+
+        ""
+      ]
+    }
+  ]
+}

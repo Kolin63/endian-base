@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 #include "base/end_player.h"
-#include "base/end_view_coms.h"
+#include "base/end_listers.h"
 #mir_tag_end
 
 #mir_tag_start command
@@ -49,7 +49,7 @@
     return;
   }
 
-  char* buf = end_view_coms_gen(player);
+  char* buf = end_view_listers_gen(player);
 
   struct discord_embed embeds[] = {
     {

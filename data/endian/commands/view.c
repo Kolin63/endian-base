@@ -1,3 +1,5 @@
+#mir_data view
+
 // https://docs.discord.com/developers/interactions/application-commands
 
 #mir_tag_start PREPROC
@@ -8,7 +10,6 @@
 #mir_tag_end
 
 #mir_tag_start command
-#mir_tag_data view
 (struct command) {
   .type = DISCORD_APPLICATION_CHAT_INPUT,
 
@@ -32,7 +33,6 @@
 
 // void (struct discord* client, const struct command_event* event)
 #mir_tag_start command_cb
-#mir_tag_data view
 {
   unsigned long uuid = command_event_get_uuid(event);
 

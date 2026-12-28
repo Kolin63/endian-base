@@ -1,5 +1,6 @@
+#mir_data << SET_ID>>
+
 #mir_tag_start end_com
-#mir_tag_data << SET_ID>>
 {
   int x;
   int y;
@@ -8,7 +9,6 @@
 
 // void end_com_%n_%d_new(struct end_com_%n_%d* x)
 #mir_tag_start end_com_new
-#mir_tag_data << SET_ID>>
 {
   x->foo = 10;
 }
@@ -16,7 +16,6 @@
 
 // char* end_com_%n_%d_to_json(const struct end_com_%n_%d* x)
 #mir_tag_start end_com_to_json
-#mir_tag_data << SET_ID>>
 {
   char buf[STRINT_32];
 
@@ -37,7 +36,6 @@
 
 // int end_com_%n_%d_from_json(struct end_com_%n_%d* x, const jsmntok_t* jsmn, const char* json)
 #mir_tag_start end_com_from_json
-#mir_tag_data << SET_ID>>
 {
   int error = 0;
 
@@ -77,7 +75,6 @@
 
 // void end_com_%n_%d_cleanup(struct end_com_%n_%d* x)
 #mir_tag_start end_com_cleanup
-#mir_tag_data << SET_ID>>
 {
   free(x->str);
 }

@@ -1,7 +1,8 @@
+#mir_data area
+
 // https://docs.discord.com/developers/interactions/application-commands
 
 #mir_tag_start command
-#mir_tag_data area
 (struct command){
   .type = DISCORD_APPLICATION_CHAT_INPUT,
   .name = "area",
@@ -126,7 +127,6 @@ end_area_get_system_info(struct discord* client, const struct command_event* eve
 
 // void (struct discord* client, const struct command_event* event)
 #mir_tag_start command_cb
-#mir_tag_data area
 {
   enum end_area_scale scale = END_AREA_TILE;
 

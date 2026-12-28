@@ -1,3 +1,5 @@
+#mir_data move
+
 // https://docs.discord.com/developers/interactions/application-commands
 
 #mir_tag_start PREPROC
@@ -8,7 +10,6 @@
 #mir_tag_end
 
 #mir_tag_start command
-#mir_tag_data move
 (struct command){
   .type = DISCORD_APPLICATION_CHAT_INPUT,
   .name = "move",
@@ -35,7 +36,6 @@
 
 // void (struct discord* client, const struct command_event* event)
 #mir_tag_start command_cb
-#mir_tag_data move
 {
   int lat;
   int lon;

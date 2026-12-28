@@ -1,3 +1,5 @@
+#mir_data lspois
+
 // https://docs.discord.com/developers/interactions/application-commands
 
 #mir_tag_start PREPROC
@@ -13,7 +15,6 @@
 #mir_tag_end
 
 #mir_tag_start command
-#mir_tag_data lspois
 (struct command){
   .type = DISCORD_APPLICATION_CHAT_INPUT,
   .name = "lspois",
@@ -25,7 +26,6 @@
 
 // void (struct discord* client, const struct command_event* event)
 #mir_tag_start command_cb
-#mir_tag_data lspois
 {
   const size_t max_size = 1024;
   size_t size = 1;

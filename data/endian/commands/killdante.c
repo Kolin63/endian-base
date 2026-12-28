@@ -1,5 +1,6 @@
+#mir_data killdante
+
 #mir_tag_start command
-#mir_tag_data killdante
 (struct command){
   .type = DISCORD_APPLICATION_CHAT_INPUT,
   .name = "killdante",
@@ -58,7 +59,6 @@
 
 // void (struct discord* client, const struct command_event* event)
 #mir_tag_start command_cb
-#mir_tag_data killdante
 {
   command_basic_response(client, event, false, "Could not find entity");
 }

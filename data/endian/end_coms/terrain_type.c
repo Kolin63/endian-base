@@ -1,3 +1,5 @@
+#mir_data terrain_type
+
 #mir_tag_start PREPROC
 enum end_terrain_type {
   END_TERRAIN_WATER,
@@ -7,7 +9,6 @@ enum end_terrain_type {
 #mir_tag_end
 
 #mir_tag_start end_com
-#mir_tag_data terrain_type
 {
   enum end_terrain_type terrain;
 }
@@ -15,14 +16,12 @@ enum end_terrain_type {
 
 // void end_com_%n_%d_new(struct end_com_%n_%d* x)
 #mir_tag_start end_com_new
-#mir_tag_data terrain_type
 {
 }
 #mir_tag_end
 
 // char* end_com_%n_%d_to_json(const struct end_com_%n_%d* x)
 #mir_tag_start end_com_to_json
-#mir_tag_data terrain_type
 {
   const char* str = "water";
 
@@ -50,7 +49,6 @@ enum end_terrain_type {
 
 // int end_com_%n_%d_from_json(struct end_com_%n_%d* x, const jsmntok_t* jsmn, const char* json)
 #mir_tag_start end_com_from_json
-#mir_tag_data terrain_type
 {
   int error = 0;
 
@@ -85,7 +83,6 @@ enum end_terrain_type {
 
 // void end_com_%n_%d_cleanup(struct end_com_%n_%d* x)
 #mir_tag_start end_com_cleanup
-#mir_tag_data terrain_type
 {
 }
 #mir_tag_end

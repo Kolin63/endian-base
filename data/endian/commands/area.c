@@ -67,7 +67,7 @@ end_area_get_tile_info(struct discord* client,
                        const struct command_event* event,
                        const struct end_com_endian_pos* pos) {
   const char* title = "Tile";
-  const char* thumbnail = NULL;
+  char* thumbnail = NULL;
 
   struct end_poi* poi = end_poi_get(pos);
   if (poi != NULL) {
@@ -75,8 +75,7 @@ end_area_get_tile_info(struct discord* client,
     if (name != NULL) {
       title = name->name;
     }
-    if (poi->type = END_POI_ENDIAN_CITY) thumbnail = end_asset("city");
-    else if (poi->type = END_POI_ENDIAN_QUARRY) thumbnail = end_asset("quarry");
+    thumbnail = end_asset(end_poi_type_to_str(poi->type));
   }
 
   if (thumbnail == NULL) thumbnail = end_asset("template-poi");
@@ -102,6 +101,7 @@ end_area_get_tile_info(struct discord* client,
 
   command_response(client, event, &params);
 
+  if (thumbnail != NULL) free(thumbnail);
   free(lists);
 }
 

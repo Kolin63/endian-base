@@ -7,6 +7,8 @@
         "#ifndef END_BASE_END_TILE_TYPES_REF_H_",
         "#define END_BASE_END_TILE_TYPES_REF_H_",
         "",
+        "#include \"base/end_tile.h\"",
+        "",
         "enum end_tile_type_id {",
         "  END_TILE_UNKNOWN_,",
         {
@@ -26,7 +28,9 @@
             ""
           ]
         },
-        "};"
+        "};",
+        "",
+        "#endif",
       ]
     },
 

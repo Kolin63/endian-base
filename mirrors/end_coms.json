@@ -97,7 +97,20 @@
             "void",
             "end_com_%n_%d_cleanup(end_com_%n_%d* x) {%t}"
           ]
-        }
+        },
+        "enum end_com_id",
+        "end_com_get_id(const char* str) {",
+        {
+          "tag": "FILE",
+          "format": [
+            "%Astr",
+            "%A%n_%d",
+            "%Areturn END_COM_%N_%D;",
+            "%Areturn END_COM_UNKNOWN_;",
+            "%A"
+          ]
+        },
+        "}"
       ]
     }
   ]

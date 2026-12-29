@@ -4,6 +4,10 @@
 #define JSMN_HEADER
 #include <concord/jsmn.h>
 
+// enum value defined for each com:
+// END_COM_%N_%D
+enum end_com_id;
+
 // structs defined for each com:
 //   struct end_com_%n_%d %t;
 // functions for each com:
@@ -11,10 +15,7 @@
 // char* end_com_%n_%d_to_json(const struct end_com_%n_%d* x)
 // int end_com_%n_%d_from_json(struct end_com_%n_%d* x, const jsmntok_t* jsmn, const char* json)
 // void end_com_%n_%d_cleanup(struct end_com_%n_%d* x)
-
-// enum value defined for each com:
-// END_COM_%N_%D
-// enum end_com_id;
+enum end_com_id end_com_get_id(const char* str);
 
 // structs defined for each com group:
 //   struct end_com_group_%n_%d %n_%d {%t};

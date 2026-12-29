@@ -12,7 +12,7 @@
         "enum end_com_id {",
         "  END_COM_UNKNOWN_,",
         {
-          "tag": "end_com",
+          "tag": "FILE",
           "format": [
             "  END_COM_%N_%D,"
           ]
@@ -20,10 +20,26 @@
         "};",
         "",
         {
+          "tag": "end_com_mono",
+          "format": [
+            "// %B",
+            "typedef %t end_com_%n_%d;"
+          ]
+        },
+        {
+          "tag": "end_com_mono_custom_typedef",
+          "format": [
+            "// %B",
+            "%t",
+            "static_assert(sizeof(end_com_%n_%d) > 0, \"%B: end_com_%n_%d is not properly defined\");"
+          ]
+        },
+        {
           "tag": "end_com",
           "format": [
             "// %B",
             "struct end_com_%n_%d %t;",
+            "typedef struct end_com_%n_%d end_com_%n_%d;"
           ]
         },
         "",
@@ -55,7 +71,7 @@
           "format": [
             "// %B",
             "void",
-            "end_com_%n_%d_new(struct end_com_%n_%d* x) {%t}"
+            "end_com_%n_%d_new(end_com_%n_%d* x) {%t}"
           ]
         },
         {
@@ -63,7 +79,7 @@
           "format": [
             "// %B",
             "char*",
-            "end_com_%n_%d_to_json(const struct end_com_%n_%d* x) {%t}"
+            "end_com_%n_%d_to_json(const end_com_%n_%d* x) {%t}"
           ]
         },
         {
@@ -71,7 +87,7 @@
           "format": [
             "// %B",
             "int",
-            "end_com_%n_%d_from_json(struct end_com_%n_%d* x, const jsmntok_t* jsmn, const char* json) {%t}"
+            "end_com_%n_%d_from_json(end_com_%n_%d* x, const jsmntok_t* jsmn, const char* json) {%t}"
           ]
         },
         {
@@ -79,7 +95,7 @@
           "format": [
             "// %B",
             "void",
-            "end_com_%n_%d_cleanup(struct end_com_%n_%d* x) {%t}"
+            "end_com_%n_%d_cleanup(end_com_%n_%d* x) {%t}"
           ]
         }
       ]

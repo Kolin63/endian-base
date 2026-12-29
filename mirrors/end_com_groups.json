@@ -16,14 +16,15 @@
           "format": [
             "// %B",
             "struct end_com_group_%n_%d {",
-            "%{  struct end_com_%l %l;  // %B%}",
+            "%{  end_com_%l %l;  // %B%}",
             "};",
 
             "void end_com_group_%n_%d_new(struct end_com_group_%n_%d* coms);",
             "char* end_com_group_%n_%d_to_json(const struct end_com_group_%n_%d* coms);",
             "int end_com_group_%n_%d_from_json(struct end_com_group_%n_%d* coms, const jsmntok_t* jsmn, const char* json);",
             "void end_com_group_%n_%d_cleanup(struct end_com_group_%n_%d* coms);",
-            "end_com_generic* end_com_group_%n_%d_get_com(struct end_com_group_%n_%d* coms, enum end_com_id com_id);"
+            "end_com_generic* end_com_group_%n_%d_get_com(struct end_com_group_%n_%d* coms, enum end_com_id com_id);",
+            ""
           ]
         },
         "",
@@ -50,10 +51,10 @@
         {
           "tag": "end_com_group",
           "format": [
-            "%{void end_com_%l_new(struct end_com_%l* x);  // %B%}",
-            "%{char* end_com_%l_to_json(const struct end_com_%l* x);  // %B%}",
-            "%{int end_com_%l_from_json(struct end_com_%l* x, const jsmntok_t* jsmn, const char* json);  // %B%}",
-            "%{void end_com_%l_cleanup(struct end_com_%l* x);  // %B%}"
+            "%{void end_com_%l_new(end_com_%l* x);  // %B%}",
+            "%{char* end_com_%l_to_json(const end_com_%l* x);  // %B%}",
+            "%{int end_com_%l_from_json(end_com_%l* x, const jsmntok_t* jsmn, const char* json);  // %B%}",
+            "%{void end_com_%l_cleanup(end_com_%l* x);  // %B%}"
           ]
         },
         {
@@ -109,7 +110,6 @@
             "  while (jsmn_iterator_next(&iter)) {",
             "%{",
             "    if (strcmp(iter.key, \"%l\") == 0) {",
-            "      END_JSON_CHECK_OBJECT(iter);",
             "      error += end_com_%l_from_json(&coms->%l, iter.val, json);",
             "    } else",
             "%}",

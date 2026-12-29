@@ -1,4 +1,4 @@
-#mir_data terrain_type
+#mir_data terrain
 
 #mir_tag_start PREPROC
 enum end_terrain_type {
@@ -8,10 +8,8 @@ enum end_terrain_type {
 };
 #mir_tag_end
 
-#mir_tag_start end_com
-{
-  enum end_terrain_type terrain;
-}
+#mir_tag_start end_com_mono
+enum end_terrain_type
 #mir_tag_end
 
 // void end_com_%n_%d_new(struct end_com_%n_%d* x)
@@ -25,16 +23,16 @@ enum end_terrain_type {
 {
   const char* str = "water";
 
-  switch (x->terrain) {
+  switch (*x) {
   case END_TERRAIN_WATER:     str = "water"; break;
   case END_TERRAIN_FLAT:      str = "flat"; break;
   case END_TERRAIN_MOUNTAINS: str = "mountains"; break;
   }
 
   const char* arr[] = {
-    "{" OPEN_QUOTE "terrain" CLOSED_QUOTE ": ",
+    OPEN_QUOTE,
     str,
-    "}",
+    CLOSED_QUOTE,
   };
 
   return str_cat_arr(arr, sizeof(arr));
@@ -49,27 +47,19 @@ enum end_terrain_type {
   struct jsmn_iterator iter;
   jsmn_iterator_init(&iter, jsmn, json);
 
-  END_JSON_CHECK_OBJECT_RET(iter, error++; return error);
+  END_JSON_CHECK_STRING_RET(iter, error++; return error);
 
-  while (jsmn_iterator_next(&iter)) {
-    if (strcmp(iter.key, "terrain") == 0) {
-      END_JSON_CHECK_STRING(iter);
-      char* str = jsmn_iterator_get_string_heap(json, iter.val);
+  char* str = jsmn_iterator_get_string_heap(json, iter.val);
 
-      if (strcmp(str, "water") == 0) x->terrain = END_TERRAIN_WATER;
-      else if (strcmp(str, "flat") == 0) x->terrain = END_TERRAIN_FLAT;
-      else if (strcmp(str, "mountains") == 0) x->terrain = END_TERRAIN_MOUNTAINS;
-      else {
-        log_error("Unknown terrain type %s. JSON: %s", str, json);
-        x->terrain = END_TERRAIN_WATER;
-      }
-
-      free(str);
-    } else {
-      error++;
-      log_error("foo: Unknown object %s", iter.key);
-    }
+  if (strcmp(str, "water") == 0) *x = END_TERRAIN_WATER;
+  else if (strcmp(str, "flat") == 0) *x = END_TERRAIN_FLAT;
+  else if (strcmp(str, "mountains") == 0) *x = END_TERRAIN_MOUNTAINS;
+  else {
+    log_error("Unknown terrain type %s. JSON: %s", str, json);
+    *x = END_TERRAIN_WATER;
   }
+
+  free(str);
 
   return error;
 }

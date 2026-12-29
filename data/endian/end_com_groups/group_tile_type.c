@@ -3,5 +3,5 @@
 // clang-format off
 #mir_tag_start end_com_group
 endian_name
-endian_terrain_type
+endian_terrain
 #mir_tag_end

@@ -156,12 +156,9 @@ end_area_get_system_info(struct discord* client, const struct command_event* eve
   }
 
   switch (scale) {
-  case END_AREA_TILE:
-    return end_area_get_tile_info(client, event, pos);
-  case END_AREA_PLANET:
-    return end_area_get_planet_info(client, event);
-  case END_AREA_SYSTEM:
-    return end_area_get_system_info(client, event);
+  case END_AREA_TILE:   return end_area_get_tile_info(client, event, pos);
+  case END_AREA_PLANET: return end_area_get_planet_info(client, event);
+  case END_AREA_SYSTEM: return end_area_get_system_info(client, event);
   }
 }
 #mir_tag_end

@@ -26,15 +26,9 @@ enum end_terrain_type {
   const char* str = "water";
 
   switch (x->terrain) {
-  case END_TERRAIN_WATER:
-    str = "water";
-    break;
-  case END_TERRAIN_FLAT:
-    str = "flat";
-    break;
-  case END_TERRAIN_MOUNTAINS:
-    str = "mountains";
-    break;
+  case END_TERRAIN_WATER:     str = "water"; break;
+  case END_TERRAIN_FLAT:      str = "flat"; break;
+  case END_TERRAIN_MOUNTAINS: str = "mountains"; break;
   }
 
   const char* arr[] = {

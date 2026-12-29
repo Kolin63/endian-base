@@ -30,7 +30,7 @@
   const size_t max_size = 1024;
   size_t size = 1;
   char buf[max_size + 16];
-  strcpy(buf, "POI's:\\n");
+  strcpy(buf, "POI's:\n");
 
   const struct registry* reg = end_poi_reg_get();
 
@@ -54,11 +54,11 @@
     strcat(tmpbuf, type);
     strcat(tmpbuf, " ");
     strcat(tmpbuf, posbuf);
-    strcat(tmpbuf, "\\n");
+    strcat(tmpbuf, "\n");
 
     size_t tmpsize = strlen(tmpbuf);
     if (size + tmpsize > max_size) {
-      strcat(buf, "...\\n");
+      strcat(buf, "...\n");
       break;
     }
     size += tmpsize;

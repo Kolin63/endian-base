@@ -72,7 +72,7 @@
             "  case END_POI_%N_%D:",
             "    coms = malloc(sizeof(struct end_com_group_%n_%d));",
             "    end_com_group_%n_%d_new(coms);",
-            "    break;",
+            "    break;"
           ]
         },
         "  default:",

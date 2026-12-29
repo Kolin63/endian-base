@@ -11,7 +11,6 @@
 
 #include "base/end_poi.h"
 #include "base/end_pos.h"
-#include "base/end_name.h"
 #mir_tag_end
 
 #mir_tag_start command
@@ -44,8 +43,8 @@
     end_pos_hr(posbuf, end_poi_get_com(poi, END_COM_ENDIAN_POS));
 
     const char* namebuf = ":";
-    const struct end_com_endian_name* name = end_poi_get_com(poi, END_COM_ENDIAN_NAME);
-    if (name != NULL) namebuf = name->name;
+    const end_com_endian_name* name = end_poi_get_com(poi, END_COM_ENDIAN_NAME);
+    if (name != NULL) namebuf = *name;
 
     char tmpbuf[END_NAME_BUF_LEN + strlen(type) + sizeof(posbuf) + 16];
     strcpy(tmpbuf, "- ");

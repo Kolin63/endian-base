@@ -72,9 +72,9 @@ end_area_get_tile_info(struct discord* client,
 
   struct end_poi* poi = end_poi_get(pos);
   if (poi != NULL) {
-    struct end_com_endian_name* name = end_poi_get_com(poi, END_COM_ENDIAN_NAME);
+    end_com_endian_name* name = end_poi_get_com(poi, END_COM_ENDIAN_NAME);
     if (name != NULL) {
-      title = name->name;
+      title = *name;
     }
     thumbnail = end_asset(end_poi_type_to_str(poi->type));
   }

@@ -5,16 +5,34 @@
 #include <string.h>
 
 #define END_NAME_BUF_LEN 64
+
+typedef char end_com_endian_name[END_NAME_BUF_LEN];
+int end_name_set(end_com_endian_name* name, const char* val);
+
 #mir_tag_end
 
 #mir_tag_start PREPROC_SRC
-#include "base/end_name.h"
+int
+end_name_set(end_com_endian_name* name, const char* val) {
+  int err = 0;
+
+  for (int i = 0; i < END_NAME_BUF_LEN; i++) {
+    char c = val[i];
+    if (c == '\0') break;
+    if (c < ' ' || c > '~' || c == '"' || c == '\\') {
+      c = '_';
+      err++;
+    } else {
+      (*name)[i] = c;
+    }
+  }
+
+  return err;
+}
 #mir_tag_end
 
-#mir_tag_start end_com
-{
-  char name[END_NAME_BUF_LEN];
-}
+#mir_tag_start end_com_mono_custom_typedef
+typedef char end_com_endian_name[END_NAME_BUF_LEN];
 #mir_tag_end
 
 // void end_com_%n_%d_new(struct end_com_%n_%d* x)
@@ -28,9 +46,9 @@
 #mir_tag_start end_com_to_json
 {
   const char* arr[] = {
-    "{" OPEN_QUOTE "name" CLOSED_QUOTE ": " OPEN_QUOTE,
-    x->name,
-    CLOSED_QUOTE "}",
+    OPEN_QUOTE,
+    *x,
+    CLOSED_QUOTE,
   };
 
   return str_cat_arr(arr, sizeof(arr));
@@ -45,24 +63,11 @@
   struct jsmn_iterator iter;
   jsmn_iterator_init(&iter, jsmn, json);
 
-  END_JSON_CHECK_OBJECT_RET(iter, error++; return error);
+  END_JSON_CHECK_STRING_RET(iter, error++; return error);
 
-  while (jsmn_iterator_next(&iter)) {
-    if (strcmp(iter.key, "name") == 0) {
-      END_JSON_CHECK_STRING(iter);
-      char buf[END_NAME_BUF_LEN];
-      jsmn_iterator_get_string(buf, sizeof(buf), json, iter.val);
-      end_name_set(x, buf);
-    } else {
-      error++;
-      log_error("endian_name: Unknown object %s", iter.key);
-    }
-  }
-
-  if (x->name == NULL) {
-    log_error("endian_name: name not set");
-    error++;
-  }
+  char buf[END_NAME_BUF_LEN];
+  jsmn_iterator_get_string(buf, sizeof(buf), json, iter.val);
+  end_name_set(x, buf);
 
   return error;
 }

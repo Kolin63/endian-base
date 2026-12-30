@@ -37,6 +37,15 @@
             ""
           ]
         },
+        {
+          "tag": "end_rich_tag_custom_typedef",
+          "format": [
+            "// %B",
+            "%t",
+            "static_assert(sizeof(end_tag_%n_%d) > 0, \"%B: end_tag_%n_%d is not properly defined\");",
+            ""
+          ]
+        },
         "",
         "struct end_tags {",
         {

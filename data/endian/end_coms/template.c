@@ -7,6 +7,18 @@
 }
 #mir_tag_end
 
+/* OR */
+
+#mir_tag_start end_com_mono
+enum foobar
+#mir_tag_end
+
+/* OR */
+
+#mir_tag_start end_com_mono_custom_typedef
+typedef int end_com_%n_%d;
+#mir_tag_end
+
 // void end_com_%n_%d_new(struct end_com_%n_%d* x)
 #mir_tag_start end_com_new
 {

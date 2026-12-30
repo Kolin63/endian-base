@@ -14,6 +14,9 @@ enum end_tag_id;
 
 enum end_tag end_tag_get_id(const char* id_str);
 
+typedef void end_tag_generic;
+typedef void end_tag_group_generic;
+
 #include "ref/end_tags.ref.h"
 #include "ref/end_tag_groups.ref.h"
 

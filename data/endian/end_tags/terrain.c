@@ -1,13 +1,16 @@
 #mir_data terrain
 
 #mir_tag_start PREPROC
-enum end_terrain_type {
+#include <stdint.h>
+
+enum end_terrain_type : uint8_t {
   END_TERRAIN_WATER,
   END_TERRAIN_MOUNTAINS,
   END_TERRAIN_MASSIVE_MOUNTAINS,
   END_TERRAIN_FOREST,
   END_TERRAIN_MOUNTAINS_FOREST,
   END_TERRAIN_SWAMP,
+  END_TERRAIN_SWAMP_FOREST,
   END_TERRAIN_FLAT,
 };
 #mir_tag_end

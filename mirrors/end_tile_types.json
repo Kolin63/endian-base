@@ -7,7 +7,9 @@
         "#ifndef END_BASE_END_TILE_TYPE_IDS_REF_H_",
         "#define END_BASE_END_TILE_TYPE_IDS_REF_H_",
         "",
-        "enum end_tile_type_id {",
+        "#include <stdint.h>",
+        "",
+        "enum end_tile_type_id : uint8_t {",
         "  END_TILE_UNKNOWN_,",
         {
           "tag": "end_tile_type",

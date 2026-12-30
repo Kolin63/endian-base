@@ -1,6 +1,8 @@
 #ifndef END_BASE_END_TILE_H_
 #define END_BASE_END_TILE_H_
 
+#include <stdint.h>
+
 #include "end_tags.h"
 
 struct end_tile_type {
@@ -11,7 +13,7 @@ static const struct end_tile_type end_tile_types[];
 
 // END_TILE_UNKNOWN_
 // END_TILE_%N_%D
-enum end_tile_type_id;
+enum end_tile_type_id : uint8_t;
 
 const char* end_tile_type_id_to_str(enum end_tile_type_id type);
 enum end_tile_type_id end_tile_type_from_str(const char* str);

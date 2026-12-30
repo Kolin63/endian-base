@@ -5,7 +5,7 @@
 (struct end_tile_type){
   .tags = (struct end_tag_group_endian_tile_type){
     .endian_name = "Swamp",
-    .endian_terrain = END_TERRAIN_SWAMP,
+    .endian_terrain = END_TERRAIN_SWAMP_FOREST,
   },
 }
 #mir_tag_end

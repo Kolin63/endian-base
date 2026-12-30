@@ -1,10 +1,10 @@
 #ifndef END_BASE_END_TILE_H_
 #define END_BASE_END_TILE_H_
 
-#include "end_coms.h"
+#include "end_tags.h"
 
 struct end_tile_type {
-  struct end_com_group_endian_tile_type coms;
+  struct end_tag_group_endian_tile_type tags;
 };
 
 static const struct end_tile_type end_tile_types[];
@@ -13,8 +13,8 @@ static const struct end_tile_type end_tile_types[];
 // END_TILE_%N_%D
 enum end_tile_type_id;
 
-const char* end_tile_type_to_str(enum end_tile_type_id type);
-enum end_tile_type_id end_tile_type_get(const char* str);
+const char* end_tile_type_id_to_str(enum end_tile_type_id type);
+enum end_tile_type_id end_tile_type_from_str(const char* str);
 
 #include "ref/end_tile_types.ref.h"
 

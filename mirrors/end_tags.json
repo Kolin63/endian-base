@@ -38,6 +38,13 @@
           ]
         },
         {
+          "tag": "end_rich_tag_type",
+          "format": [
+            "typedef %t end_tag_%n_%d;  // %B",
+            ""
+          ]
+        },
+        {
           "tag": "end_rich_tag_custom_typedef",
           "format": [
             "// %B",

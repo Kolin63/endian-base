@@ -23,7 +23,8 @@
           "tag": "end_com_mono",
           "format": [
             "// %B",
-            "typedef %t end_com_%n_%d;"
+            "typedef %t end_com_%n_%d;",
+            ""
           ]
         },
         {
@@ -31,7 +32,8 @@
           "format": [
             "// %B",
             "%t",
-            "static_assert(sizeof(end_com_%n_%d) > 0, \"%B: end_com_%n_%d is not properly defined\");"
+            "static_assert(sizeof(end_com_%n_%d) > 0, \"%B: end_com_%n_%d is not properly defined\");",
+            ""
           ]
         },
         {
@@ -39,7 +41,8 @@
           "format": [
             "// %B",
             "struct end_com_%n_%d %t;",
-            "typedef struct end_com_%n_%d end_com_%n_%d;"
+            "typedef struct end_com_%n_%d end_com_%n_%d;",
+            ""
           ]
         },
         "",

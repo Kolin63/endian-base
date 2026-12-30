@@ -1,0 +1,56 @@
+{
+  "id": "end_tag_groups",
+  "files": [
+    {
+      "name": "end_tag_groups.ref.h",
+      "format": [
+        "#ifndef ENDIAN_BASE_REFLECTIONS_END_TAG_GROUPS_H_",
+        "#define ENDIAN_BASE_REFLECTIONS_END_TAG_GROUPS_H_",
+        "",
+        "__PREPROC__",
+        "",
+        {
+          "tag": "end_tag_group",
+          "format": [
+            "// %B",
+            "struct end_tag_group_%n_%d {",
+            "%{  end_tag_%l %l;  // %B%}",
+            "};",
+
+            "end_tag_generic* end_tag_group_%n_%d_get_tag(struct end_tag_group_%n_%d* tags, enum end_tag_id tag_id);",
+            ""
+          ]
+        },
+        "",
+        "#endif"
+      ]
+    },
+
+    {
+      "name": "end_tag_groups.ref.c",
+      "format": [
+        "#include \"end_tag_groups.ref.h\"",
+        "",
+        "#include <log.h>",
+        "",
+        {
+          "tag": "end_tag_group",
+          "format": [
+            "end_tag_generic*",
+            "end_tag_group_%n_%d_get_tag(struct end_tag_group_%n_%d* tags, enum end_tag_id tag_id) {",
+            "  switch (tag_id) {",
+            "%{  case END_TAG_%L: return &tags->%l;  // %B%}",
+            "  case END_TAG_UNKNOWN_:",
+            "    log_error(\"Unknown tag %%i\", tag_id);",
+            "    return NULL;",
+            "  default:",
+            "    log_error(\"end_tag_group_%n_%d does not have tag %%i\", tag_id);",
+            "    return NULL;",
+            "  }",
+            "}"
+          ]
+        }
+      ]
+    }
+  ]
+}

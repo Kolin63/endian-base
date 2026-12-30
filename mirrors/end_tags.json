@@ -7,11 +7,9 @@
         "#ifndef ENDIAN_BASE_REFLECTIONS_END_TAGS_H_",
         "#define ENDIAN_BASE_REFLECTIONS_END_TAGS_H_",
         "",
-        "#include \"base/end_tags.h\"",
-        "",
         "__PREPROC__",
         "",
-        "enum end_tag {",
+        "enum end_tag_id {",
         "  END_TAG_UNKNOWN_,",
         {
           "tag": "FILE",
@@ -47,15 +45,6 @@
           ]
         },
         "",
-        "struct end_tags {",
-        {
-          "tag": "FILE",
-          "format": [
-            "  const end_tag_%n_%d %n_%d;  // %B"
-          ]
-        },
-        "};",
-        "",
         "#endif"
       ]
     },
@@ -72,7 +61,7 @@
       "format": [
         "#include \"end_tags.ref.h\"",
         "",
-        "enum end_tag",
+        "enum end_tag_id",
         "end_tag_get(const char* id_str) {",
         {
           "tag": "end_tag",

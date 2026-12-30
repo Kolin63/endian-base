@@ -2,9 +2,9 @@
 
 #mir_tag_start end_tile_type
 (struct end_tile_type){
-  .coms = (struct end_com_group_endian_tile_type){
-    .name = "Biome Name",
-    .terrain = END_TERRAIN_FLAT,  // or WATER or MOUNTAINS
+  .tags = (struct end_tag_group_endian_tile_type){
+    .endian_name = "Biome Name",
+    .endian_terrain = END_TERRAIN_FOREST,
   },
 }
 #mir_tag_end

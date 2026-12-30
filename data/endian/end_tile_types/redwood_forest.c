@@ -1,10 +1,10 @@
-#mir_data plains
+#mir_data redwood_forest
 
 #mir_tag_start end_tile_type
 (struct end_tile_type){
   .tags = (struct end_tag_group_endian_tile_type){
-    .endian_name = "Plains",
-    .endian_terrain = END_TERRAIN_FLAT,
+    .endian_name = "Redwood Forest",
+    .endian_terrain = END_TERRAIN_FOREST,
   },
 }
 #mir_tag_end

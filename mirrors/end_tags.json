@@ -7,6 +7,8 @@
         "#ifndef ENDIAN_BASE_REFLECTIONS_END_TAGS_H_",
         "#define ENDIAN_BASE_REFLECTIONS_END_TAGS_H_",
         "",
+        "#include <assert.h>",
+        "",
         "__PREPROC__",
         "",
         "enum end_tag_id {",

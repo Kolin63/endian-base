@@ -1,0 +1,99 @@
+{
+  "id": "end_bodies",
+  "files": [
+    {
+      "name": "end_body_ids.ref.h",
+      "format": [
+        "#ifndef END_BASE_BODY_IDS_REF_H_",
+        "#define END_BASE_BODY_IDS_REF_H_",
+        "",
+        "enum end_body_id {",
+        "  END_BODY_UNKNOWN_,",
+        "  END_BODY_NONE,",
+        {
+          "tag": "end_body",
+          "format": [
+            "END_BODY_%N_%D,"
+          ]
+        },
+        "};",
+        "",
+        "#endif"
+      ]
+    },
+
+
+
+
+
+
+
+
+    {
+      "name": "end_body_defs.ref.h",
+      "format": [
+        "#ifndef END_BASE_END_BODY_DEFS_REF_H_",
+        "#define END_BASE_END_BODY_DEFS_REF_H_",
+        "",
+        "#include \"base/end_body.h\"",
+        "",
+        "static const end_body_def end_body_defs[] = {",
+        {
+          "tag": "end_body",
+          "format": [
+            "[END_BODY_%N_%D] = %t,"
+          ]
+        },
+        "};",
+        "",
+        "#endif"
+      ]
+    },
+
+
+
+
+
+
+
+
+    {
+      "name": "end_body_defs.ref.c",
+      "format": [
+        "#include \"end_body_defs.ref.h\"",
+        "",
+        "#include <log.h>",
+        "",
+        "const char*",
+        "end_body_id_to_str(enum end_body_id id) {",
+        "  switch (id) {",
+        "  case END_BODY_NONE: return \"none\";",
+        {
+          "tag": "end_body",
+          "format": [
+            "  case END_BODY_%N_%D: return \"%n_%d\";"
+          ]
+        },
+        "  default:",
+        "    log_error(\"Unknown body id %%i\", id);",
+        "    return NULL;",
+        "  }",
+        "}",
+        "",
+        "enum end_body_id",
+        "end_body_id_from_str(const char* str) {",
+        {
+          "tag": "end_body",
+          "format": [
+            "%Astr",
+            "%A%n_%d",
+            "%Areturn END_BODY_%N_%D;",
+            "%Areturn END_BODY_UNKNOWN_;",
+            "%A"
+          ]
+        },
+        "}"
+      ]
+    }
+  ]
+}

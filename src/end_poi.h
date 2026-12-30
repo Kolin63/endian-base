@@ -16,7 +16,7 @@ struct end_poi {
 
 void end_poi_reg_init();
 void end_poi_reg_cleanup();
-const struct registry* end_poi_reg_get();
+const struct registry* end_poi_reg_get();  // TODO: migrate poi registries into one per system
 
 struct end_poi* end_poi_add(enum end_poi_type_id type, end_com_group_generic* coms);
 void end_poi_save(const struct end_poi* poi);

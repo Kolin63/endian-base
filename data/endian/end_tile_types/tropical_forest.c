@@ -1,10 +1,10 @@
-#mir_data mixed_forest
+#mir_data tropical_forest
 
-// https://en.wikipedia.org/wiki/Temperate_broadleaf_and_mixed_forests
+// https://en.wikipedia.org/wiki/Tropical_and_subtropical_moist_broadleaf_forests#Types
 #mir_tag_start end_tile_type
 (struct end_tile_type){
   .tags = (struct end_tag_group_endian_tile_type){
-    .endian_name = "Mixed Forest",
+    .endian_name = "Tropical Forest",
     .endian_terrain = END_TERRAIN_FOREST,
   },
 }

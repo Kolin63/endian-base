@@ -25,3 +25,8 @@
 !assets
 !assets/*.png
 !assets/*.aseprite
+
+!maps
+!maps/*.png
+!maps/*.tmx
+!maps/*.tsx

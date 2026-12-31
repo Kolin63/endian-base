@@ -1,5 +1,9 @@
 #mir_data earth
 
+#mir_tag_start PREPROC
+#include "base/end_tilemap_earth.h"
+#mir_tag_end
+
 #mir_tag_start end_body
 (end_body_def){
   .endian_body_info = (struct end_tag_endian_body_info){
@@ -20,10 +24,10 @@
     .rotation_period = 24 * 60 * 60,   // seconds (sidereal)
     .rotation_dir = END_BODY_DIR_CCW,  // dir
 
-    .width = 0,   // tiles
-    .height = 0,  // tiles
+    .width = 360*60,
+    .height = 180*60,
+    .scale = 10,
+    .tilemap = end_data_end_tilemap_earth,
   },
-
-
 }
 #mir_tag_end

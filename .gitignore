@@ -30,3 +30,5 @@
 !maps/*.png
 !maps/*.tmx
 !maps/*.tsx
+!maps/pixels
+!maps/pixels/*.png

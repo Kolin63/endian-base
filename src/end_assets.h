@@ -3,10 +3,10 @@
 
 static inline char*
 end_asset(const char* name) {
-  char* str = malloc(77 + strlen(name) + 7 + 1);
+  char* str = malloc(77 + strlen(name) + 4 + 1);
   strcpy(str, "https://raw.githubusercontent.com/Kolin63/endian-base/refs/heads/main/assets/");
   strcat(str, name);
-  strcat(str, "-hi.png");
+  strcat(str, ".png");
   return str;
 }
 

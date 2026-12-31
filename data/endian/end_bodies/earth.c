@@ -1,7 +1,7 @@
 #mir_data earth
 
 #mir_tag_start PREPROC
-#include "base/end_tilemap_earth.h"
+#include "base/end_tilemaps.h"
 #mir_tag_end
 
 #mir_tag_start end_body
@@ -27,7 +27,7 @@
     .width = 360*60,
     .height = 180*60,
     .scale = 10,
-    .tilemap = end_data_end_tilemap_earth,
+    .tilemap = end_tilemap_earth_get,
   },
 }
 #mir_tag_end

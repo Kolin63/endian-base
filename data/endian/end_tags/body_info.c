@@ -44,7 +44,7 @@ enum end_body_dir {
   unsigned short int width;   // tiles
   unsigned short int height;  // tiles
   unsigned short int scale;   // reciprocal tilemap scale; ex) 10% scale: scale=10
-  const enum end_tile_type_id* tilemap;
+  const enum end_tile_type_id* (*tilemap)();
 
   // epoch angle: unit circle style. 2pi=65536. the positive y axis is a ray
   // cast from the center of the body's primary to the center of that primary's

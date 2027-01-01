@@ -1,8 +1,8 @@
 #mir_data the_sun
 
 #mir_tag_start end_body
-(end_body_def){
-  .endian_body_info = (struct end_tag_endian_body_info){
+{
+  .endian_body_info = {
     .type = END_BODY_TYPE_STAR,
 
     .primary = END_BODY_ENDIAN_SGRAX,

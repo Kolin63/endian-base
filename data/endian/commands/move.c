@@ -10,20 +10,20 @@
 #mir_tag_end
 
 #mir_tag_start command
-(struct command){
+{
   .type = DISCORD_APPLICATION_CHAT_INPUT,
   .name = "move",
   .description = "Move somewhere (see /lspois)",
-  .options = (struct command_options){
+  .options = {
     .len = 2,
     .arr = (struct command_option[]){
-      (struct command_option){
+      {
         .type = DISCORD_APPLICATION_OPTION_INTEGER,
         .name = "lat",
         .description = "Latitude",
         .required = true,
       },
-      (struct command_option){
+      {
         .type = DISCORD_APPLICATION_OPTION_INTEGER,
         .name = "lon",
         .description = "Longitude",

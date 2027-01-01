@@ -14,7 +14,7 @@
 #mir_tag_end
 
 #mir_tag_start command
-(struct command){
+{
   .type = DISCORD_APPLICATION_CHAT_INPUT,
   .name = "lspois",
   .description = "List POI's",

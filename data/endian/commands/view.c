@@ -10,24 +10,24 @@
 #mir_tag_end
 
 #mir_tag_start command
-(struct command) {
+{
   .type = DISCORD_APPLICATION_CHAT_INPUT,
 
   .name = "view",
   .description = "View information about a player",
 
-  .options = (struct command_options) {
+  .options = {
     .len = 1,
-    .arr = (struct command_option[]) {
-      (struct command_option) {
+    .arr = (struct command_option[]){
+      {
         .type = DISCORD_APPLICATION_OPTION_USER,
         .name = "player",
         .description = "The player to view",
         .required = false,
         .optionally_required = true,
-      }
-    }
-  }
+      },
+    },
+  },
 }
 #mir_tag_end
 
@@ -63,7 +63,7 @@
   };
 
   struct command_response params = {
-    .embeds = (struct discord_embeds){
+    .embeds = {
       .size = sizeof(embeds) / sizeof *embeds,
       .array = embeds,
     },

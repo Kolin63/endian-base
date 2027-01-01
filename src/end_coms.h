@@ -4,9 +4,15 @@
 #define JSMN_HEADER
 #include <concord/jsmn.h>
 
+typedef void end_com_generic;
+typedef void end_com_group_generic;
+
+#include "ref/end_coms.ref.h"
+#include "ref/end_com_groups.ref.h"
+
 // enum value defined for each com:
+// enum end_com_id;
 //   END_COM_%N_%D
-enum end_com_id;
 
 // typedef defined for each com:
 //   end_com_%n_%d;
@@ -27,11 +33,5 @@ enum end_com_id end_com_get_id(const char* str);
 //   int end_com_group_%n_%d_from_json(struct end_com_group_%n_%d* coms, const jsmntok_t* jsmn, const char* json)
 //   void end_com_group_%n_%d_cleanup(struct end_com_group_%n_%d* coms)
 //   end_com_generic* end_com_group_%n_%d_get_com(struct end_com_group_%n_%d* coms, enum end_com_id com_id);
-
-typedef void end_com_generic;
-typedef void end_com_group_generic;
-
-#include "ref/end_coms.ref.h"
-#include "ref/end_com_groups.ref.h"
 
 #endif

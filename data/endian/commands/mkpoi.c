@@ -7,27 +7,27 @@
 #mir_tag_end
 
 #mir_tag_start command
-(struct command){
+{
   .type = DISCORD_APPLICATION_CHAT_INPUT,
   .name = "mkpoi",
   .description = "Make a POI",
 
-  .options = (struct command_options){
+  .options = {
     .len = 3,
     .arr = (struct command_option[]){
-      (struct command_option){
+      {
         .type = DISCORD_APPLICATION_OPTION_STRING,
         .name = "type",
         .description = "The POI type",
         .required = true,
       },
-      (struct command_option){
+      {
         .type = DISCORD_APPLICATION_OPTION_INTEGER,
         .name = "lat",
         .description = "Latitude",
         .required = true,
       },
-      (struct command_option){
+      {
         .type = DISCORD_APPLICATION_OPTION_INTEGER,
         .name = "lon",
         .description = "Longitude",
@@ -49,8 +49,6 @@
   bool lat_set = false;
   bool lon_set = false;
   enum end_poi_type_id type = END_POI_UNKNOWN_;
-
-  unsigned long uuid = command_event_get_uuid(event);
 
   GET_COMMAND_OPTIONS(event) {
     GET_COMMAND_OPTION("type") {

@@ -19,7 +19,9 @@ typedef struct end_player* end_player_ptr;  // used for registry
 
 void
 end_player_reg_init() {
-  registry_init(&reg, sizeof(end_player_ptr), (void*)end_player_cmp, (void*)end_player_cleanup);
+  registry_init(&reg, sizeof(end_player_ptr),
+                (int (*)(const void*, const void*))end_player_cmp,
+                (void (*)(void*))end_player_cleanup);
 }
 
 void

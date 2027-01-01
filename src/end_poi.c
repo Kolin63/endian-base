@@ -57,7 +57,9 @@ end_poi_cleanup(end_poi_ptr* elem) {
 
 void
 end_poi_reg_init() {
-  registry_init(&reg, sizeof(struct end_poi), (void*)end_poi_cmp, (void*)end_poi_cleanup);
+  registry_init(&reg, sizeof(struct end_poi),
+                (int (*)(const void*, const void*))end_poi_cmp,
+                (void (*)(void*))end_poi_cleanup);
 }
 
 void
@@ -138,7 +140,7 @@ end_poi_save(const struct end_poi* poi) {
 void
 end_poi_save_all() {
   log_info("Saving POI's...");
-  for (size_t i = 0; i < reg.length; i++) {
+  for (int i = 0; i < reg.length; i++) {
     end_poi_ptr* ptr = registry_itov(&reg, i);
     const struct end_poi* poi = *ptr;
     end_poi_save(poi);

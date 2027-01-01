@@ -9,7 +9,7 @@ struct end_tile_type {
   struct end_tag_group_endian_tile_type tags;
 };
 
-static const struct end_tile_type end_tile_types[];
+// static const struct end_tile_type end_tile_types[];
 
 // END_TILE_UNKNOWN_
 // END_TILE_%N_%D

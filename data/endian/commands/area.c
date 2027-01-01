@@ -3,32 +3,32 @@
 // https://docs.discord.com/developers/interactions/application-commands
 
 #mir_tag_start command
-(struct command){
+{
   .type = DISCORD_APPLICATION_CHAT_INPUT,
   .name = "area",
   .description = "Get information about your current area",
 
-  .options = (struct command_options){
+  .options = {
     .len = 1,
     .arr = (struct command_option[]){
-      (struct command_option){
+      {
         .type = DISCORD_APPLICATION_OPTION_STRING,
         .name = "scale",
         .description = "The scale of the area",
         .required = false,
         .optionally_required = true,
-        .choices = (struct discord_application_command_option_choices){
+        .choices = {
           .size = 3,
           .array = (struct discord_application_command_option_choice[]){
-            (struct discord_application_command_option_choice){
+            {
               .name = "tile",
               .value = "tile",
             },
-            (struct discord_application_command_option_choice){
+            {
               .name = "planet",
               .value = "planet",
             },
-            (struct discord_application_command_option_choice){
+            {
               .name = "system",
               .value = "system",
             },
@@ -83,11 +83,11 @@ end_area_get_tile_info(struct discord* client,
 
   char* lists = end_area_listers_gen(pos);
 
-  struct command_response params = (struct command_response){
-    .embeds = (struct discord_embeds){
+  struct command_response params = {
+    .embeds = {
       .size = 1,
       .array = (struct discord_embed[]){
-        (struct discord_embed){
+        {
           .title = (char*)title,
           .description = lists,
           .color = 0xcddf6c,
@@ -108,7 +108,7 @@ end_area_get_tile_info(struct discord* client,
 
 static void
 end_area_get_planet_info(struct discord* client, const struct command_event* event) {
-  struct command_response params = (struct command_response){
+  struct command_response params = {
     .content = "Coming Soon:tm:",
     .flags = DISCORD_MESSAGE_EPHEMERAL,
   };
@@ -117,7 +117,7 @@ end_area_get_planet_info(struct discord* client, const struct command_event* eve
 
 static void
 end_area_get_system_info(struct discord* client, const struct command_event* event) {
-  struct command_response params = (struct command_response){
+  struct command_response params = {
     .content = "Coming Soon:tm:",
     .flags = DISCORD_MESSAGE_EPHEMERAL,
   };
@@ -156,9 +156,10 @@ end_area_get_system_info(struct discord* client, const struct command_event* eve
   }
 
   switch (scale) {
-  case END_AREA_TILE:   return end_area_get_tile_info(client, event, pos);
-  case END_AREA_PLANET: return end_area_get_planet_info(client, event);
-  case END_AREA_SYSTEM: return end_area_get_system_info(client, event);
+  case END_AREA_TILE:   end_area_get_tile_info(client, event, pos); return;
+  case END_AREA_PLANET: end_area_get_planet_info(client, event); return;
+  case END_AREA_SYSTEM: end_area_get_system_info(client, event); return;
+  default:              return;
   }
 }
 #mir_tag_end

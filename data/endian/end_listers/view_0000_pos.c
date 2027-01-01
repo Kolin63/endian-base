@@ -1,6 +1,6 @@
 #mir_data pos
 
-#mir_tag_start PREPROC
+#mir_tag_start PREPROC_SRC
 #include "base/end_pos.h"
 #mir_tag_end
 

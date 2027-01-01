@@ -1,6 +1,6 @@
 #mir_data << SET_ID>>
 
-#mir_tag_start PREPROC
+#mir_tag_start PREPROC_SRC
 #include <string.h>
 #mir_tag_end
 

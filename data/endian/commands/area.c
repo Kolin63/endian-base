@@ -112,8 +112,6 @@ end_area_get_tile_info(struct discord* client,
     },
   };
 
-  log_debug("%s", thumbnail);
-
   command_response(client, event, &params);
 
   if (thumbnail != NULL) free(thumbnail);

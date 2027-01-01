@@ -34,7 +34,5 @@ end_tilemap_get_tile_from_pos(const struct end_com_endian_pos* pos) {
 
   if (tile_index >= width * height) return END_TILE_UNKNOWN_;
 
-  log_debug("[%i, %i] to (%i, %i) to %zu", pos->lat, pos->lon, x, y, tile_index);
-
   return tilemap[tile_index];
 }

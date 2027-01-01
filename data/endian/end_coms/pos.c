@@ -1,15 +1,23 @@
 #mir_data pos
 
+#mir_tag_start PREPROC
+#include "ref/end_body_ids.ref.h"
+#mir_tag_end
+
 #mir_tag_start end_com
 {
   int lat;
   int lon;
+  enum end_body_id body;
 }
 #mir_tag_end
 
 // void end_com_%n_%d_new(struct end_com_%n_%d* x)
 #mir_tag_start end_com_new
 {
+  x->lat = 40;
+  x->lon = -74;
+  x->body = END_BODY_ENDIAN_EARTH;
 }
 #mir_tag_end
 
@@ -18,12 +26,18 @@
 {
   char lat[STRINT_32];
   char lon[STRINT_32];
+  const char* body = end_body_id_to_str(x->body);
+  if (body == NULL) body = "";
 
   const char* arr[] = {
     "{" OPEN_QUOTE "lat" CLOSED_QUOTE ": ",
     i32_to_str(lat, x->lat),
     ", " OPEN_QUOTE "lon" CLOSED_QUOTE ": ",
     i32_to_str(lon, x->lon),
+    ", " OPEN_QUOTE "body" CLOSED_QUOTE ": ",
+    OPEN_QUOTE,
+    body,
+    CLOSED_QUOTE,
     "}",
   };
 
@@ -38,6 +52,7 @@
 
   bool lat_set = false;
   bool lon_set = false;
+  bool body_set = false;
 
   struct jsmn_iterator iter;
   jsmn_iterator_init(&iter, jsmn, json);
@@ -69,6 +84,16 @@
         continue;
       }
       lon_set = true;
+    } else if (strcmp(iter.key, "body") == 0) {
+      END_JSON_CHECK_STRING(iter);
+      char* str = jsmn_iterator_get_string_heap(json, iter.val);
+      x->body = end_body_id_from_str(str);
+      if (x->body == END_BODY_UNKNOWN_) {
+        log_error("endian_pos: unknown body %s", str);
+        error += 1;
+        continue;
+      }
+      body_set = true;
     } else {
       error++;
       log_error("endian_pos: Unknown object %s", iter.key);
@@ -81,6 +106,10 @@
   }
   if (!lon_set) {
     log_error("endian_pos: lon not set");
+    error++;
+  }
+  if (!body_set) {
+    log_error("endian_pos: body not set");
     error++;
   }
 

@@ -20,17 +20,13 @@
     .rotation_period = 0,              // seconds (sidereal)
     .rotation_dir = END_BODY_DIR_CCW,  // dir
 
-    .width = 0,   // tiles
-    .height = 0,  // tiles
+    .half_height = 0,  // vertical radius in tiles
+    .tilemap = NULL,
 
     // epoch angle: unit circle style. 2pi=65536. the positive y axis is a ray
     // cast from the center of the body's primary to the center of that primary's
     // primary. for example, positive y for the moon means a ray cast from the
     // earth to the sun.
-  },
-
-  .tilemap = (end_tile_type[END_TILEMAP_LENGTH(0, 0)]){
-
   },
 }
 #mir_tag_end

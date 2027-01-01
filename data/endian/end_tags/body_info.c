@@ -41,9 +41,7 @@ enum end_body_dir {
   time_t rotation_period;          // seconds (synodic)
   enum end_body_dir rotation_dir;  // dir
 
-  unsigned short int width;   // tiles
-  unsigned short int height;  // tiles
-  unsigned short int scale;   // reciprocal tilemap scale; ex) 10% scale: scale=10
+  unsigned short int half_height;  // vertical radius in tiles
   const enum end_tile_type_id* (*tilemap)();
 
   // epoch angle: unit circle style. 2pi=65536. the positive y axis is a ray

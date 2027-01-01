@@ -24,9 +24,7 @@
     .rotation_period = 24 * 60 * 60,   // seconds (sidereal)
     .rotation_dir = END_BODY_DIR_CCW,  // dir
 
-    .width = 360*60,
-    .height = 180*60,
-    .scale = 10,
+    .half_height = 90,
     .tilemap = end_tilemap_earth_get,
   },
 }

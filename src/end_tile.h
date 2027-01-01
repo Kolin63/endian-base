@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 #include "end_tags.h"
+#include "end_coms.h"
 
 struct end_tile_type {
   struct end_tag_group_endian_tile_type tags;
@@ -14,6 +15,8 @@ struct end_tile_type {
 // END_TILE_UNKNOWN_
 // END_TILE_%N_%D
 enum end_tile_type_id : uint8_t;
+
+enum end_tile_type_id end_tilemap_get_tile_from_pos(const struct end_com_endian_pos* pos);
 
 const char* end_tile_type_id_to_str(enum end_tile_type_id type);
 enum end_tile_type_id end_tile_type_from_str(const char* str);

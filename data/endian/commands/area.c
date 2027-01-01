@@ -42,6 +42,9 @@
 
 #mir_tag_start PREPROC_SRC
 #include "base/end_assets.h"
+#include "base/end_body.h"
+#include "base/end_tile.h"
+#include "base/end_tilemaps.h"
 
 enum end_area_scale {
   END_AREA_UNKNOWN_,
@@ -70,6 +73,15 @@ end_area_get_tile_info(struct discord* client,
   const char* title = "Tile";
   char* thumbnail = NULL;
 
+  enum end_tile_type_id tile = end_tilemap_get_tile_from_pos(pos);
+  if (tile == END_TILE_UNKNOWN_) {
+    unsigned long uuid = command_event_get_uuid(event);
+    command_basic_response(client, event, true, "Invalid position on body's tilemap");
+    log_error("Player %zu has invalid position [%i, %i] on body %s",
+              uuid, pos->lat, pos->lon, end_body_id_to_str(pos->body));
+    return;
+  }
+
   struct end_poi* poi = end_poi_get(pos);
   if (poi != NULL) {
     end_com_endian_name* name = end_poi_get_com(poi, END_COM_ENDIAN_NAME);
@@ -79,7 +91,7 @@ end_area_get_tile_info(struct discord* client,
     thumbnail = end_asset(end_poi_type_to_str(poi->type));
   }
 
-  if (thumbnail == NULL) thumbnail = end_asset("template-poi");
+  if (thumbnail == NULL) thumbnail = end_asset(end_tile_type_id_to_str(tile));
 
   char* lists = end_area_listers_gen(pos);
 
@@ -99,6 +111,8 @@ end_area_get_tile_info(struct discord* client,
       },
     },
   };
+
+  log_debug("%s", thumbnail);
 
   command_response(client, event, &params);
 

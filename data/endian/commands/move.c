@@ -72,8 +72,10 @@
 
   struct end_player* player = end_player_get(uuid);
   struct end_com_endian_pos* pos = &player->coms.endian_pos;
-  pos->lat = lat;
-  pos->lon = lon;
+  if (end_pos_set_to_tile(pos, lat, lon) != 0) {
+    command_basic_response(client, event, true, "Invalid coordinates");
+    return;
+  }
 
   char pos_buf[END_POS_HR_BUF_LEN];
   end_pos_hr(pos_buf, pos);

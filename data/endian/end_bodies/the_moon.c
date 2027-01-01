@@ -20,8 +20,8 @@
     .rotation_period = 2360591,        // seconds (sidereal)
     .rotation_dir = END_BODY_DIR_CCW,  // dir
 
-    .width = 0,   // tiles
-    .height = 0,  // tiles
+    .half_height = 0,  // vertical radius in tiles
+    .tilemap = NULL,
   },
 }
 #mir_tag_end

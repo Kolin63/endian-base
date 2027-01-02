@@ -64,16 +64,3 @@ end_tilemap_get_tile_from_pos(const struct end_com_endian_pos* pos) {
 
   return tilemap[tile_index];
 }
-
-enum end_tile_type_id
-end_tilemap_get_tile_from_rel_pos(const struct end_com_endian_pos* pos, int offlat, int offlon) {
-  struct end_com_endian_pos new_pos = {
-    .lat = pos->lat + offlat,
-    .lon = pos->lon + offlon,
-    .body = pos->body,
-  };
-
-  if (end_tilemap_fix_pos(&new_pos) != 0) return END_TILE_UNKNOWN_;
-
-  return end_tilemap_get_tile_from_pos(&new_pos);
-}

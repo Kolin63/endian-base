@@ -57,7 +57,8 @@ end_map_make(char buf[END_MAP_BUF_SIZE], const struct end_player* player,
   bool tiles_found[END_TILE_MAX_] = {};
   enum end_tile_type_id player_tile = END_TILE_UNKNOWN_;
 
-  char mapbuf[END_MAP_BUF_SIZE] = {};
+  char* mapbuf = malloc(END_MAP_BUF_SIZE);
+  memset(mapbuf, 0, END_MAP_BUF_SIZE);
   for (int y = 0; y < width; y++) {
     for (int x = 0; x < width; x++) {
       int offlat = radius - y;
@@ -109,11 +110,8 @@ end_map_make(char buf[END_MAP_BUF_SIZE], const struct end_player* player,
     mapbuf[mapbufi] = '\n';
   }
 
-  strcpy(buf, "```\n");
-  strcat(buf, mapbuf);
-  strcat(buf, "```\n");
 
-  char biomes_pictured[END_MAP_BUF_SIZE];
+  char* biomes_pictured = malloc(END_MAP_BUF_SIZE);
   strcpy(biomes_pictured, "");
   for (enum end_tile_type_id i = 0; i < END_TILE_MAX_; i++) {
     if (tiles_found[i] == false) continue;
@@ -135,9 +133,14 @@ end_map_make(char buf[END_MAP_BUF_SIZE], const struct end_player* player,
 
     strcat(biomes_pictured, str);
   }
+  strcpy(buf, "```\n");
+  strcat(buf, mapbuf);
+  strcat(buf, "```\n");
   strcat(buf, biomes_pictured);
 
   end_move_queue_construct_cleanup(&q);
+  free(biomes_pictured);
+  free(mapbuf);
 
   return 0;
 }
@@ -161,12 +164,16 @@ end_map_make(char buf[END_MAP_BUF_SIZE], const struct end_player* player,
     }
   }
 
-  char buf[END_MAP_BUF_SIZE] = {};
+  char* buf = malloc(END_MAP_BUF_SIZE);
+  memset(buf, 0, END_MAP_BUF_SIZE);
   if (end_map_make(buf, player, tile) != 0) {
     command_basic_response(client, event, true, "Error");
+    free(buf);
     return;
   }
 
   command_basic_response(client, event, false, buf);
+
+  free(buf);
 }
 #mir_tag_end

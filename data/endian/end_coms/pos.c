@@ -1,7 +1,39 @@
 #mir_data pos
 
 #mir_tag_start PREPROC
+#include <time.h>
+#include <stddef.h>
+
 #include "ref/end_body_ids.ref.h"
+#include "base/end_move_queue.h"
+
+enum end_pos_state {
+  END_POS_IDLE,
+  END_POS_MOVING,
+};
+
+const char* end_pos_state_to_str(enum end_pos_state state);
+enum end_pos_state end_pos_state_from_str(const char* str);
+#mir_tag_end
+
+#mir_tag_start PREPROC_SRC
+const char*
+end_pos_state_to_str(enum end_pos_state state) {
+  switch (state) {
+  case END_POS_IDLE:   return "idle";
+  case END_POS_MOVING: return "moving";
+  default:             return "idle";
+  }
+}
+
+enum end_pos_state
+end_pos_state_from_str(const char* str) {
+  switch (str[0]) {
+  case 'i': return END_POS_IDLE;
+  case 'm': return END_POS_MOVING;
+  default:  return END_POS_IDLE;
+  }
+}
 #mir_tag_end
 
 #mir_tag_start end_com
@@ -9,6 +41,8 @@
   int lat;
   int lon;
   enum end_body_id body;
+  enum end_pos_state state;
+  struct end_move_queue queue;
 }
 #mir_tag_end
 
@@ -28,6 +62,7 @@
   char lon[STRINT_32];
   const char* body = end_body_id_to_str(x->body);
   if (body == NULL) body = "";
+  char* queue = end_move_queue_to_json(&x->queue);
 
   const char* arr[] = {
     "{" OPEN_QUOTE "lat" CLOSED_QUOTE ": ",
@@ -38,10 +73,20 @@
     OPEN_QUOTE,
     body,
     CLOSED_QUOTE,
+    ", " OPEN_QUOTE "state" CLOSED_QUOTE ": ",
+    OPEN_QUOTE,
+    end_pos_state_to_str(x->state),
+    CLOSED_QUOTE,
+    ", " OPEN_QUOTE "queue" CLOSED_QUOTE ": ",
+    queue,
     "}",
   };
 
-  return str_cat_arr(arr, sizeof(arr));
+  char* cat = str_cat_arr(arr, sizeof(arr));
+
+  free(queue);
+
+  return cat;
 }
 #mir_tag_end
 
@@ -90,10 +135,24 @@
       x->body = end_body_id_from_str(str);
       if (x->body == END_BODY_UNKNOWN_) {
         log_error("endian_pos: unknown body %s", str);
-        error += 1;
+        error++;
+        free(str);
         continue;
       }
       body_set = true;
+      free(str);
+    } else if (strcmp(iter.key, "state") == 0) {
+      END_JSON_CHECK_STRING(iter);
+      char* str = jsmn_iterator_get_string_heap(json, iter.val);
+      x->state = end_pos_state_from_str(str);
+      free(str);
+    } else if (strcmp(iter.key, "queue") == 0) {
+      END_JSON_CHECK_ARRAY(iter);
+      if (end_move_queue_from_json(&x->queue, iter.val, json) != 0) {
+        log_error("endian_pos.queue: could not parse json. json: %s", json);
+        error++;
+        continue;
+      }
     } else {
       error++;
       log_error("endian_pos: Unknown object %s", iter.key);

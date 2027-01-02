@@ -20,17 +20,27 @@ end_tilemap_fix_pos(struct end_com_endian_pos* pos) {
   const int height = half_height * 2;
   const int width = half_width * 2;
 
-  // -181 -> 179 ; 180 - 181 + 180 ; 360 - 181
-  if (pos->lon < -1 * half_width) pos->lon = width + pos->lon;
-
-  // 180 -> -180, 181 -> -179
-  else if (pos->lon >= half_width) pos->lon = pos->lon - width;
-
   // 90 -> 88, 91 -> 87
-  if (pos->lat >= half_height) pos->lat = height - pos->lat - 2;
+  if (pos->lat >= half_height) {
+    pos->lat = height - pos->lat - 2;
+    pos->lon += half_width;
+  }
 
   // -91 -> -89, -92 -> -88
-  else if (pos->lat < -1 * half_height) pos->lat = -1 * (height + pos->lat);
+  else if (pos->lat < -half_height) {
+    pos->lat = -1 * (height + pos->lat);
+    pos->lon += half_width;
+  }
+
+  // -181 -> 179 ; 180 - 181 + 180 ; 360 - 181
+  if (pos->lon < -half_width) {
+    pos->lon = width + pos->lon;
+  }
+
+  // 180 -> -180, 181 -> -179
+  else if (pos->lon >= half_width) {
+    pos->lon = pos->lon - width;
+  }
 
   return 0;
 }

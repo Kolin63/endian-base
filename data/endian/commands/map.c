@@ -71,7 +71,7 @@ end_map_make(char buf[END_MAP_BUF_SIZE], const struct end_player* player,
       };
       end_tilemap_fix_pos(&pos);
 
-      enum end_tile_type_id tile = end_tilemap_get_tile_from_rel_pos(&pos, offlat, offlon);
+      enum end_tile_type_id tile = end_tilemap_get_tile_from_pos(&pos);
       tiles_found[tile] = true;
       player_tile = player_tile +
                     (player_pos->lat == pos.lat && player_pos->lon == pos.lon) * tile;

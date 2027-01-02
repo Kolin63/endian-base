@@ -29,6 +29,7 @@
 
 #mir_tag_start PREPROC_SRC
 #include "base/end_tile.h"
+#include "base/end_pos.h"
 
 #define END_MAP_BUF_SIZE 65536
 #define END_MAP_R 7
@@ -112,6 +113,13 @@ end_map_make(char buf[END_MAP_BUF_SIZE], const struct end_player* player,
     mapbuf[mapbufi] = '\n';
   }
 
+  char* player_info = malloc(END_MAP_BUF_SIZE);
+  char player_pos_str[END_POS_HR_BUF_LEN];
+  end_pos_hr(player_pos_str, player_pos);
+  strcpy(player_info, player->user->username);
+  strcat(player_info, " @ ");
+  strcat(player_info, player_pos_str);
+  strcat(player_info, "\n");
 
   char* biomes_pictured = malloc(END_MAP_BUF_SIZE);
   strcpy(biomes_pictured, "");
@@ -138,9 +146,11 @@ end_map_make(char buf[END_MAP_BUF_SIZE], const struct end_player* player,
   strcpy(buf, "```\n");
   strcat(buf, mapbuf);
   strcat(buf, "```\n");
+  strcat(buf, player_info);
   strcat(buf, biomes_pictured);
 
   end_move_queue_construct_cleanup(&q);
+  free(player_info);
   free(biomes_pictured);
   free(mapbuf);
 

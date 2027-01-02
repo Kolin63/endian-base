@@ -79,7 +79,9 @@ end_map_make(char buf[END_MAP_BUF_SIZE], const struct end_player* player,
       char c = char_floor;
       const struct end_poi* poi = NULL;
       const struct end_move_queue_construct_item* item = NULL;
-      if (tile_filter != END_TILE_UNKNOWN_) {
+      if (tile == END_TILE_UNKNOWN_) {
+        c = char_space;
+      } else if (tile_filter != END_TILE_UNKNOWN_) {
         if (tile == tile_filter) {
           c = char_filter;
         } else if (player_pos->lat == pos.lat && player_pos->lon == pos.lon) {

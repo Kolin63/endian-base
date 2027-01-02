@@ -91,7 +91,7 @@ end_area_get_tile_info(struct discord* client,
     thumbnail = end_asset(end_poi_type_to_str(poi->type));
   }
 
-  if (thumbnail == NULL) thumbnail = end_asset(end_tile_type_id_to_str(tile));
+  if (thumbnail == NULL) thumbnail = end_asset(end_tile_type_to_str(tile));
 
   char* lists = end_area_listers_gen(pos);
 

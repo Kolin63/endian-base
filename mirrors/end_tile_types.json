@@ -67,7 +67,7 @@
         "#include \"end_tile_types.ref.h\"",
         "",
         "const char*",
-        "end_tile_type_id_to_str(enum end_tile_type_id type) {",
+        "end_tile_type_to_str(enum end_tile_type_id type) {",
         "  switch (type) {",
         {
           "tag": "end_tile_type",
